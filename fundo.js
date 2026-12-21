@@ -1,7 +1,7 @@
 /* Fundo MediTurno, versão cetim: pano claro em dobras lentas, luz quente de um lado e fria do outro.
    Código próprio. Desenha faixas da página em coordenadas da página, em baixa resolução porque é tudo macio. */
 (function(){
-"use strict";
+"use strict";window.Fundo={erro:""};
 const MAX=6;
 const VS=`#version 300 es
 in vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
@@ -38,10 +38,10 @@ let gl,cv,u={},ok=false,nulo=false;
 function inicia(){
  if(!cv){cv=document.createElement("canvas");cv.addEventListener("webglcontextlost",e=>{e.preventDefault();ok=false});
   cv.addEventListener("webglcontextrestored",()=>{if(inicia())dispatchEvent(new Event("relogio:voltou"))})}
- gl=cv.getContext("webgl2",{antialias:false,alpha:false,depth:false});if(!gl){nulo=true;return false}
+ gl=cv.getContext("webgl2",{antialias:false,alpha:false,depth:false});if(!gl){nulo=true;Fundo.erro="sem webgl2";return false}
  const pr=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);
-  if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(o));nulo=true;return false}gl.attachShader(pr,o)}
- gl.linkProgram(pr);gl.useProgram(pr);for(const n of["res","dpr","y0","pagH","larg","tela","tempo","Z","nz"])u[n]=gl.getUniformLocation(pr,n);
+  if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){Fundo.erro="shader: "+gl.getShaderInfoLog(o);console.error(Fundo.erro);nulo=true;return false}gl.attachShader(pr,o)}
+ gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){Fundo.erro="link: "+gl.getProgramInfoLog(pr);nulo=true;return false}gl.useProgram(pr);for(const n of["res","dpr","y0","pagH","larg","tela","tempo","Z","nz"])u[n]=gl.getUniformLocation(pr,n);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
  const l=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);return ok=true}
 /* f: {y0,dpr,pagina,largura,tela,tempo,calmas:[{x,y,r,forca}]}: nas zonas calmas o pano alisa e clareia, para o texto ficar legível */
@@ -52,5 +52,5 @@ function desenha(alvo,f){
  const z=f.calmas.slice(0,MAX);gl.uniform1i(u.nz,z.length);if(z.length)gl.uniform4fv(u.Z,z.flatMap(d=>[d.x,d.y,d.r,d.forca]));
  gl.drawArrays(gl.TRIANGLES,0,3);
  const c=alvo._c||(alvo._c=alvo.getContext("2d"));c.drawImage(cv,0,cv.height-h,w,h,0,0,w,h);return true}
-window.Fundo={desenha,pronto:()=>!(gl&&gl.isContextLost())};
+Object.assign(window.Fundo,{desenha,pronto:()=>!(gl&&gl.isContextLost())});
 })();
