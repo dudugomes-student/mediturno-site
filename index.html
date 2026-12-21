@@ -51,7 +51,7 @@ section{padding-inline:var(--m)}
 .js .rel img{display:none}.sem3d .rel img{display:block}.sem3d .rel{cursor:default}
 .rel.pega{cursor:grabbing}.rel.longe{pointer-events:none}
 
-.fundos{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}.fundos canvas{position:absolute;left:0;width:100%;display:block}
+.fundos{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:0;pointer-events:none}.fundos canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* abertura */
 .abre{min-height:max(100svh,700px);display:grid;place-content:center;justify-items:center;text-align:center;z-index:1}
@@ -67,19 +67,32 @@ section{padding-inline:var(--m)}
 .a6{--t:min(24vw,36svh);left:calc(71vw - var(--t)/2);top:calc(86% - var(--t)/2)}
 
 /* o que faz: uma tela, três funções, um relógio */
-.faz{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);align-items:center;gap:3vw;min-height:min(100svh,980px);padding-block:clamp(150px,11vw,240px) 110px}
+.faz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;column-gap:3vw;align-items:center;min-height:min(100svh,1040px);padding-block:clamp(150px,11vw,240px) 64px}
 .faz .tx{position:relative;z-index:2}
 .faz h2{font-size:clamp(40px,5vw,96px);letter-spacing:-.045em;line-height:1.02}
-.faz .dica{font-size:17px;margin-top:12px}
-.linha{list-style:none;padding:0;margin:clamp(24px,2.2vw,40px) 0 0;display:grid;gap:4px;max-width:640px}
-.passo{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:9.5em 1fr;column-gap:24px;row-gap:2px;width:100%;padding:12px 16px 12px 0;border-radius:12px;position:relative;transition:translate .3s var(--sai)}
-.passo .qd{grid-row:1/3;font-size:16px;font-weight:500;color:var(--texto);font-variant-numeric:tabular-nums;padding-top:7px;padding-left:24px;position:relative}
-.passo .qd::before{content:"";position:absolute;left:4px;top:13px;width:8px;height:8px;border-radius:50%;background:#b4b6bd;transition:background .3s,scale .3s var(--sai)}
-.passo .tt{font-size:clamp(22px,1.9vw,30px);letter-spacing:-.03em;line-height:1.2;color:var(--tinta)}
-.passo .ds{font-size:17px;color:var(--texto);line-height:1.45}
-.passo:hover{translate:4px 0}.passo:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
-.passo[aria-pressed="true"] .qd{color:var(--tinta)}.passo[aria-pressed="true"] .qd::before{background:var(--laranja);scale:1.5}
-.linha li{position:relative}.linha li:not(:last-child)::after{content:"";position:absolute;left:7px;top:30px;bottom:-14px;width:2px;background:rgb(120 122 130/.22)}
+.faz .dica{font-size:17px;margin-top:12px;color:var(--texto)}
+.painel{margin-top:clamp(28px,3vw,48px);min-height:9.5em}
+.painel .pq{font-size:18px;font-weight:500;color:var(--texto);font-variant-numeric:tabular-nums}
+.painel .pt{font-size:clamp(30px,2.8vw,44px);letter-spacing:-.035em;line-height:1.1;margin-top:4px}
+.painel .pd{font-size:19px;color:var(--texto);margin-top:10px;max-width:26em;line-height:1.5}
+.painel.troca p{animation:sobe .5s var(--sai) both}.painel.troca .pt{animation-delay:.05s}.painel.troca .pd{animation-delay:.1s}
+.b1{position:relative;--t:min(100%,58svh,600px);justify-self:center}
+.regua{grid-column:1/-1;position:relative;height:250px;margin-top:clamp(36px,4vw,64px);z-index:2}
+.eixo{position:absolute;left:0;right:0;height:2px;background:rgb(38 39 42/.22)}
+.eixo i{position:absolute;width:2px;height:16px;top:-7px;background:rgb(38 39 42/.32)}.eixo i.q{height:30px;top:-14px;transform:skewX(-22deg);background:rgb(38 39 42/.4)}
+.bloco{position:absolute;height:30px;border-radius:9px;background:#2b2c30;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;white-space:nowrap;box-shadow:0 10px 22px -10px rgb(20 20 25/.5)}
+.dias span{position:absolute;font-size:16px;color:var(--texto);white-space:nowrap}
+.marcos{list-style:none;padding:0;margin:0}
+.passo{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;display:flex;flex-direction:column;gap:2px;padding:6px 10px;margin-left:-10px;border-radius:12px;max-width:230px;transition:translate .3s var(--sai),background .3s}
+.passo.dir{text-align:right;align-items:flex-end;margin-left:0;margin-right:-10px}
+.passo .qd{font-size:16px;font-weight:500;color:var(--texto);font-variant-numeric:tabular-nums}
+.passo .tt{font-size:clamp(19px,1.5vw,22px);letter-spacing:-.02em;line-height:1.2;color:var(--tinta)}
+.passo .ds,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.passo::after{content:"";position:absolute;left:5px;width:10px;height:10px;border-radius:50%;background:#9a9ca3;box-shadow:0 0 0 4px rgb(255 255 255/.75);transition:background .3s,scale .3s var(--sai)}
+.passo.dir::after{left:auto;right:5px}
+.passo.cima::after{top:calc(100% + var(--h))}.passo.baixo::after{bottom:calc(100% + var(--h))}
+.passo:hover{background:rgb(255 255 255/.45)}.passo:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
+.passo[aria-pressed="true"] .qd{color:var(--tinta)}.passo[aria-pressed="true"]::after{background:var(--laranja);scale:1.45}
 .dois{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);max-width:900px;margin:clamp(40px,4vw,64px) auto 0;text-align:left}
 .dois h3{font-size:22px;font-weight:600;letter-spacing:-.02em}
 .dois ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
@@ -98,11 +111,12 @@ section{padding-inline:var(--m)}
 .caos header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
 .caos h2{font-size:clamp(30px,2.7vw,42px);letter-spacing:-.04em;line-height:1.1}
 .caos header p{color:var(--texto);font-size:18px}
-.trilho{position:relative;margin-top:30px}
+.trilho{position:relative;margin-top:30px;height:440px}
 .trilho svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .trilho path{fill:none;stroke-linejoin:round;stroke-linecap:round;transition:stroke-dashoffset 2.6s cubic-bezier(.45,.05,.3,1)}
 .trilho .sulco{stroke:#fff;stroke-width:11;opacity:.85}.trilho .sombra{stroke:rgb(40 42 52/.30);stroke-width:8;translate:3px 5px;filter:blur(2.5px)}.trilho .cor{stroke:#fb7410;stroke-width:7}.trilho .luz{stroke:#ffc07e;stroke-width:1.6;translate:-1.2px -1.8px;opacity:.95}
-.pil{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,5vw,84px);padding:132px 0 0;list-style:none}
+.pil{list-style:none;padding:0;margin:0}.pil li{position:absolute;width:min(290px,23vw)}.pil li.dir{text-align:right}
+.improviso{position:absolute;left:0;font-size:16px;color:var(--texto);max-width:15em}
 .pil h3{font-size:22px;font-weight:600;letter-spacing:-.02em}
 .pil p{font-size:17px;color:var(--texto);margin-top:6px;max-width:19em}
 
@@ -124,12 +138,16 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:0 var(--m) 34
  .barra{top:12px;gap:14px;font-size:15px;height:58px;padding:0 8px 0 10px}.barra svg{height:34px}.barra .tecla{font-size:15px;padding:0 14px}
  .abre{min-height:max(100svh,600px);padding-top:6svh}
  .a1{--t:104vw;left:44vw;top:61%}.a2{--t:44vw;left:-11vw;top:13%}.a3{--t:88vw;left:-66vw;top:70%;--b:6px}.a4{--t:15vw;left:44vw;top:15.5%}.a5{--t:25vw;left:70vw;top:17%}.a6{display:none}
-  .passo{grid-template-columns:1fr;padding-right:0}.passo .qd{grid-row:auto;padding-top:0}.passo .qd::before{top:6px}.linha li:not(:last-child)::after{top:22px}.passo .tt,.passo .ds{padding-left:24px}.dois{grid-template-columns:1fr;gap:36px;max-width:420px}
- .faz{display:flex;flex-direction:column;min-height:0;padding-block:60px 70px}.faz .tx{display:contents}.faz h2{order:1}.faz .dica{order:2}.faz .linha{order:4}.faz h2{font-size:clamp(33px,10vw,64px)}
- .b1{--t:72vw;order:3;margin:28px auto 8px}
+  .dois{grid-template-columns:1fr;gap:36px;max-width:420px}
+ .faz{display:flex;flex-direction:column;min-height:0;padding-block:60px 70px}.faz .tx{display:contents}.faz h2{order:1}.faz .dica{order:2}.painel{display:none}.regua{order:4;align-self:stretch;height:660px;margin-top:20px}
+ .eixo{left:92px;right:auto;top:0;bottom:0;width:2px;height:auto}.eixo i{width:16px;height:2px;left:-7px;top:auto}.eixo i.q{width:30px;height:2px;left:-14px;transform:skewY(-22deg)}
+ .bloco{left:87px!important;width:12px!important;height:auto;border-radius:6px}.bloco span{display:none}.dias span{left:0!important;width:80px;white-space:normal;font-size:15px;line-height:1.25}
+ .passo,.passo.dir{left:112px!important;right:0;max-width:none;text-align:left;align-items:flex-start;margin:0}.passo::after,.passo.dir::after{left:-25px;right:auto;top:14px!important;bottom:auto!important}
+ .passo[aria-pressed="true"] .ds{position:static;width:auto;height:auto;clip-path:none;white-space:normal;font-size:17px;color:var(--texto);line-height:1.45;margin-top:4px}.passo .ds{font-size:0}.passo[aria-pressed="true"] .ds{font-size:17px}.faz h2{font-size:clamp(33px,10vw,64px)}
+ .b1{--t:72vw;order:3;margin:24px auto 8px}
  .quem h2{font-size:8.2vw}.fim h2{font-size:15vw}
  .trilho{-webkit-mask:linear-gradient(#000,#000) 92px 0/100% 100% no-repeat,linear-gradient(transparent,#000 6%,#000 82%,transparent) 0 0/92px 100% no-repeat;mask:linear-gradient(#000,#000) 92px 0/100% 100% no-repeat,linear-gradient(transparent,#000 6%,#000 82%,transparent) 0 0/92px 100% no-repeat}
- .pil{grid-template-columns:1fr;gap:44px;padding:8px 0 0 92px}.trilho{margin-top:34px}
+ .trilho{height:auto;margin-top:34px}.pil{display:grid;gap:44px;padding:200px 0 0 92px}.pil li{position:static;width:auto}.pil li.dir{text-align:left}.improviso{left:92px;top:58px}
  .fim{min-height:150vw}
 }
 @media(max-width:350px){.barra{gap:9px;font-size:14px;padding:0 7px}.barra svg{height:30px}.barra a:first-child{min-width:40px}.barra .tecla{font-size:14px;padding:0 11px}.pil{padding-left:78px}footer{font-size:14px}}
@@ -155,16 +173,20 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:0 var(--m) 34
 <section class="faz" id="faz">
  <div class="tx">
   <h2 class="v">Um plantão, do começo ao fim</h2>
-  <p class="dica v" style="--i:1">Toque numa etapa e o relógio mostra a hora.</p>
-  <ol class="linha">
-   <li class="v" style="--i:2"><button type="button" class="passo" data-min="600" aria-pressed="false"><span class="qd">10h, dias antes</span><span class="tt">A vaga entra na escala</span><span class="ds">O radar procura médicos pela especialidade e pela região.</span></button></li>
-   <li class="v" style="--i:4"><button type="button" class="passo" data-min="1120" aria-pressed="false"><span class="qd">18h40, véspera</span><span class="tt">Alguém não pode ir</span><span class="ds">Outro médico pega o plantão pelo app.</span></button></li>
-   <li class="v" style="--i:6"><button type="button" class="passo" data-min="422" aria-pressed="false"><span class="qd">7h02</span><span class="tt">Entrada</span><span class="ds">O ponto é confirmado pela localização do médico.</span></button></li>
-   <li class="v" style="--i:8"><button type="button" class="passo" data-min="1145" aria-pressed="false"><span class="qd">19h05</span><span class="tt">Saída</span><span class="ds">As horas do plantão entram no fechamento.</span></button></li>
-   <li class="v" style="--i:10"><button type="button" class="passo" data-min="540" aria-pressed="false"><span class="qd">9h, dia seguinte</span><span class="tt">Pagamento</span><span class="ds">O recibo chega no app, e o médico pode receber o plantão antes.</span></button></li>
+  <p class="dica v" style="--i:1">Toque num momento da escala e o relógio mostra a hora.</p>
+  <div class="painel v" style="--i:2" aria-hidden="true"><p class="pq"></p><p class="pt"></p><p class="pd"></p></div>
+ </div>
+ <div class="rel b1" id="ponto" data-y="-.42" data-p=".12" data-r="-.04" data-v=".1" aria-label="Relógio MediTurno. Mostra a hora do momento escolhido na escala. Use as setas para girar."><img src="relogio.webp" alt="" width="900" height="900"></div>
+ <div class="regua v" style="--i:3" id="regua">
+  <div class="eixo" aria-hidden="true"></div><div class="bloco" aria-hidden="true"><span>Plantão das 7h às 19h</span></div><div class="dias" aria-hidden="true"><span>Dias antes</span><span>Véspera</span><span>Dia do plantão</span><span>Dia seguinte</span></div>
+  <ol class="marcos">
+   <li><button type="button" class="passo" data-min="600" data-t="-14.000" aria-pressed="false"><span class="qd">10h, dias antes</span> <span class="tt">A vaga entra na escala<span class="sr">.</span></span> <span class="ds">O radar procura médicos pela especialidade e pela região.</span></button></li>
+   <li><button type="button" class="passo" data-min="1120" data-t="18.667" aria-pressed="false"><span class="qd">18h40, véspera</span> <span class="tt">Alguém não pode ir<span class="sr">.</span></span> <span class="ds">Outro médico pega o plantão pelo app.</span></button></li>
+   <li><button type="button" class="passo" data-min="422" data-t="31.033" aria-pressed="true"><span class="qd">7h02</span> <span class="tt">Entrada<span class="sr">.</span></span> <span class="ds">O ponto é confirmado pela localização do médico.</span></button></li>
+   <li><button type="button" class="passo" data-min="1145" data-t="43.083" aria-pressed="false"><span class="qd">19h05</span> <span class="tt">Saída<span class="sr">.</span></span> <span class="ds">As horas do plantão entram no fechamento.</span></button></li>
+   <li><button type="button" class="passo" data-min="540" data-t="57.000" aria-pressed="false"><span class="qd">9h, dia seguinte</span> <span class="tt">Pagamento<span class="sr">.</span></span> <span class="ds">O recibo chega no app, e o médico pode receber o plantão antes.</span></button></li>
   </ol>
  </div>
- <div class="rel b1" id="ponto" data-y="-.42" data-p=".12" data-r="-.04" data-v=".1" aria-label="Relógio MediTurno. Mostra a hora de agora ou a da etapa escolhida. Use as setas para girar."><img src="relogio.webp" alt="" width="900" height="900"></div>
 </section>
 
 <section class="quem" id="quem">
@@ -178,10 +200,11 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:0 var(--m) 34
 <section class="caos" id="escala-sem-caos">
  <header><h2 class="v">Escala sem caos</h2><p class="v" style="--i:1">Os três pilares de uma escala previsível</p></header>
  <div class="trilho" id="trilho"><svg aria-hidden="true"><path class="sulco"/><path class="sombra"/><path class="cor"/><path class="luz"/></svg>
+ <p class="improviso v" style="--i:3">No improviso, a escala vive de furos.</p>
  <ul class="pil">
-  <li class="v" style="--i:6"><h3>Previsibilidade</h3><p>O time sabe quando trabalha com pelo menos 15 dias de antecedência.</p></li>
+  <li class="v" style="--i:8"><h3>Previsibilidade</h3><p>O time sabe quando trabalha com pelo menos 15 dias de antecedência.</p></li>
   <li class="v" style="--i:13"><h3>Troca com regra</h3><p>Está claro quem troca, quando troca e com quem.</p></li>
-  <li class="v" style="--i:20"><h3>Reserva</h3><p>Há sempre um médico parceiro para cobrir quem não aparece.</p></li>
+  <li class="v" style="--i:18"><h3>Reserva</h3><p>Há sempre um médico parceiro para cobrir quem não aparece.</p></li>
  </ul></div>
 </section>
 
@@ -210,11 +233,10 @@ const R=[...document.querySelectorAll(".rel")].map((el,i)=>{const c=document.cre
   el.addEventListener("keydown",e=>{const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.09],ArrowDown:[0,.09]}[e.key];if(k){e.preventDefault();o.wy+=k[0];o.wp+=k[1];suja(o)}})}
  return o});
 /* fundo: faixas da página, só as visíveis são desenhadas */
-const caixa=document.getElementById("fundos"),pagina=document.getElementById("topo");let faixas=[],calmas=[],luzSuja=true;
+const caixa=document.getElementById("fundos"),pagina=document.getElementById("topo");let fc=null,calmas=[],luzSuja=true;
 const lugar=e=>{let x=0,y=0,q=e;while(q){x+=q.offsetLeft;y+=q.offsetTop;q=q.offsetParent}return{x,y,w:e.offsetWidth,h:e.offsetHeight}};
-function montaFundo(){const W=innerWidth,H=innerHeight,P=pagina.offsetHeight,k=Math.min(devicePixelRatio||1,W>760?.75:1),mob=W<=760,alt=Math.max(480,Math.round(H*.6)),n=Math.ceil(P/alt);
- while(faixas.length<n){const c=document.createElement("canvas");caixa.append(c);faixas.push({c})}while(faixas.length>n)faixas.pop().c.remove();
- faixas.forEach((f,i)=>{f.y=i*alt;f.h=Math.min(alt,P-f.y);f.k=k;const w=Math.round(W*k),h=Math.ceil(f.h*k);if(f.c.width!==w||f.c.height!==h){f.c.width=w;f.c.height=h;f.feita=false}f.c.style.top=f.y+"px";f.c.style.height=h/k+"px"});
+function montaFundo(){const W=innerWidth,mob=W<=760,k=Math.min(devicePixelRatio||1,mob?1:.75);
+ if(!fc){fc=document.createElement("canvas");caixa.append(fc)}const w=Math.round(W*k),h=Math.ceil(Math.max(innerHeight,caixa.clientHeight)*k);if(fc.width!==w||fc.height!==h){fc.width=w;fc.height=h}fc.k=k;
  const h1=lugar(document.querySelector("h1")),b=lugar(document.getElementById("ponto")),q=lugar(document.getElementById("quem")),f=lugar(document.querySelector(".fim .cerco"));
   /* zona calma: o pano alisa atrás do texto inteiro, medido linha a linha */
  const linhas=e=>{if(e.matches(".tecla")){const c=lugar(e);return[[c.x,c.y,c.x+c.w,c.y+c.h+8]]}const r=document.createRange(),tr=e.getBoundingClientRect(),l=lugar(e);r.selectNodeContents(e);return[...r.getClientRects()].map(c=>[c.left-tr.left+l.x,c.top-tr.top+l.y,c.right-tr.left+l.x,c.bottom-tr.top+l.y])};
@@ -225,13 +247,9 @@ function montaFundo(){const W=innerWidth,H=innerHeight,P=pagina.offsetHeight,k=M
   {x:fx,y:fy,r:cabe(fx,fy,".cerco h2,.cerco .tecla")+(mob?10:22),forca:1}];
  if(!mob){const r=Math.min(q.h/2-6,W*.175)*.5;calmas.push({x:0,y:q.y+q.h/2,r,forca:.4},{x:W,y:q.y+q.h/2,r,forca:.4})}
  luzSuja=true}
-function pintaFundo(t,tudo){const S=scrollY,H=innerHeight,rm=calmo.matches;
- let extra=1; // além das visíveis, adianta uma faixa por quadro: nenhuma fica vazia numa rolagem rápida
- for(const f of faixas){const perto=f.y<S+H+H*.35&&f.y+f.h>S-H*.35;if(!tudo&&!perto&&(f.feita||extra--<=0))continue;
-  const r=Fundo.desenha(f.c,{y0:f.y,dpr:f.k,pagina:pagina.offsetHeight,largura:innerWidth,tela:H,calmas,tempo:rm?40:40+t/1000});
-  if(r===false){caixa.style.display="none";faixas=[];return false}if(r)f.feita=true}
- if(faixas.some(f=>!f.feita)){luzSuja=true;acorda()}
- return true}
+function pintaFundo(t){if(!fc)return;const rm=calmo.matches; // uma tela fixa, desenhada na posição da rolagem: sem emendas e sem trecho vazio
+ const r=Fundo.desenha(fc,{y0:scrollY,dpr:fc.k,pagina:pagina.offsetHeight,largura:innerWidth,tela:innerHeight,calmas,tempo:rm?40:40+t/1000});
+ if(r===false){caixa.style.display="none";fc=null}}
 const acorda=()=>{if(!pedido&&!document.hidden)pedido=requestAnimationFrame(quadro)};
 const suja=o=>{o?o.sujo=true:(luzSuja=true,R.forEach(q=>q.sujo=true));acorda()};
 const mede=()=>{for(const o of R){const b=parseFloat(getComputedStyle(o.el).getPropertyValue("--b"))||0,w=o.el.offsetWidth,n=Math.round(limita(w*(b>3?.5:Math.min(devicePixelRatio||1,2)),60,1400));
@@ -240,7 +258,7 @@ const io=new IntersectionObserver(l=>l.forEach(e=>{const o=R.find(q=>q.el===e.ta
 const iv=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");iv.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});
 document.querySelectorAll(".v").forEach(e=>iv.observe(e));
 function quadro(t,tudo){pedido=0;const dt=limita(t-antes,1,50)/16.7;antes=t;const S=scrollY,H=innerHeight,rm=calmo.matches;let segue=false;
- if(luzSuja||tudo){luzSuja=false;pintaFundo(t,tudo)}
+ if(luzSuja||tudo){luzSuja=false;pintaFundo(t)}
  for(const o of R){if(!o.vis&&!tudo)continue;
   const ent=rm||tudo?1:limita((t-o.ini)/1700,0,1),fase=t%CICLO,pulsa=o.pulso&&!rm&&fase<PULSO;
   if(!o.sujo&&!pulsa&&!o.apaga&&!tudo)continue;o.sujo=false;o.apaga=pulsa;
@@ -266,16 +284,45 @@ setInterval(()=>{if(!calmo.matches&&!document.hidden){luzSuja=true;acorda()}},10
 setInterval(()=>{R.forEach(o=>o.sujo=true);acorda()},5000); // ponteiro de minuto
 setInterval(()=>{if(!calmo.matches&&performance.now()%CICLO<PULSO)acorda()},300);
 window.__quadro=()=>{mede();quadro(performance.now(),true)};
-/* eletro com três batidas, uma por pilar */
-function trilho(){const tr=document.getElementById("trilho"),ps=[...tr.querySelectorAll("path")],li=[...tr.querySelectorAll("li")],w=tr.clientWidth,h=tr.clientHeight,esq=tr.getBoundingClientRect().left,vert=innerWidth<=760;
- const B=[[0,0],[10,-6],[18,22],[30,-62],[44,48],[54,-18],[62,8],[70,0]];let d;
- if(vert){d="M34 0";for(const l of li){const y=l.offsetTop+4;d+=B.map(([a,b])=>`L${34+b*.46} ${y+a*.9}`).join("")}d+=`L34 ${h}`;}
- else{d=`M${-esq-20} 68`;for(const l of li){const x=l.offsetLeft;d+=B.map(([a,b])=>`L${x+a*1.05} ${68+b}`).join("")}d+=`L${w+esq+20} 68`}
- ps.forEach(p=>p.setAttribute("d",d));const L=Math.ceil(ps[0].getTotalLength())+2;for(const p of ps){p.style.strokeDasharray=L;if(!tr.dataset.on&&!calmo.matches)p.style.strokeDashoffset=L}}
+/* eletro: começa em caos e se acerta a cada pilar */
+function sorteio(n){return()=>{n|=0;n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function trilho(){const tr=document.getElementById("trilho"),ps=[...tr.querySelectorAll("path")],li=[...tr.querySelectorAll("li")],imp=tr.querySelector(".improviso"),esq=tr.getBoundingClientRect().left,vert=innerWidth<=760,r=sorteio(11);
+ const B=[[0,0],[10,-6],[18,22],[30,-62],[44,48],[54,-18],[62,8],[70,0]];let d,h;
+ const caos=(n,amp)=>{const o=[];let pos=0;for(let i=0;i<n;i++){pos+=6+r()*9;const forte=r()<.13;o.push([pos,(r()-.5)*2*(forte?amp*3.4:amp*(.5+r()))])}return o};
+ if(vert){const ul=tr.querySelector(".pil");h=tr.clientHeight;const X=34;d=`M${X} 0`;
+  for(const[a,b]of caos(16,9))if(a<150)d+=`L${X+b*.9} ${a}`;
+  for(const l of li){const y=l.offsetTop+4;d+=`L${X} ${y}`+B.map(([a,b])=>`L${X+b*.46} ${y+a*.9}`).join("")}d+=`L${X} ${h}`;imp.style.top="";}
+ else{const w=tr.clientWidth,xs=[.30,.54,.78].map(f=>f*w),lw=Math.min(290,w*.23);
+  li.forEach(l=>l.style.width=lw+"px");const hA=Math.max(li[0].offsetHeight,li[2].offsetHeight),hB=li[1].offsetHeight,L=hA+104;h=L+92+hB+24;tr.style.height=h+"px";
+  li.forEach((l,i)=>{const dir=xs[i]+lw>w;l.classList.toggle("dir",dir);l.style.left=(dir?xs[i]+74-lw:xs[i]-4)+"px";l.style.top=(i%2?L+92:L-96-l.offsetHeight)+"px"});
+  imp.style.top=(L+92)+"px";imp.style.left="0px";
+  d=`M${-esq-20} ${L}`;const fim=w*.2;
+  for(const[a,b]of caos(40,10)){const x=-esq-20+a*1.25;if(x>fim)break;d+=`L${x} ${L+b}`}
+  /* duas batidas fora de hora antes do ritmo se acertar */
+  d+=`L${w*.215} ${L}`+B.map(([a,b])=>`L${w*.215+a*.75} ${L+b*.55}`).join("")+`L${w*.252} ${L}`+B.map(([a,b])=>`L${w*.252+a*.9} ${L-b*.35}`).join("");
+  for(const x of[...xs,xs[2]+(xs[1]-xs[0])])d+=`L${x} ${L}`+B.map(([a,b])=>`L${x+a*1.05} ${L+b}`).join("");
+  d+=`L${w+esq+20} ${L}`}
+ ps.forEach(p=>p.setAttribute("d",d));const C=Math.ceil(ps[0].getTotalLength())+2;for(const p of ps){p.style.strokeDasharray=C;if(!tr.dataset.on&&!calmo.matches)p.style.strokeDashoffset=C}}
 new IntersectionObserver((l,q)=>l.forEach(e=>{if(e.isIntersecting){e.target.dataset.on=1;e.target.querySelectorAll("path").forEach(p=>p.style.strokeDashoffset=0);q.disconnect()}}),{threshold:.35}).observe(document.getElementById("trilho"));
-const passos=[...document.querySelectorAll(".passo")];passos.forEach(p=>p.addEventListener("click",()=>{const on=p.getAttribute("aria-pressed")!=="true";passos.forEach(q=>q.setAttribute("aria-pressed","false"));if(on)p.setAttribute("aria-pressed","true");etapa=on?+p.dataset.min:null;suja(R.find(q=>q.el.id==="ponto"))}));
+const passos=[...document.querySelectorAll(".passo")],painel=document.querySelector(".painel");
+function mostra(p,anima){painel.querySelector(".pq").textContent=p.querySelector(".qd").textContent;painel.querySelector(".pt").textContent=p.querySelector(".tt").textContent.replace(/\.$/,"");painel.querySelector(".pd").textContent=p.querySelector(".ds").textContent;
+ if(anima&&!calmo.matches){painel.classList.remove("troca");void painel.offsetWidth;painel.classList.add("troca")}}
+passos.forEach(p=>p.addEventListener("click",()=>{passos.forEach(q=>q.setAttribute("aria-pressed",String(q===p)));etapa=+p.dataset.min;mostra(p,true);regua();suja(R.find(q=>q.el.id==="ponto"))}));
+{const p=passos.find(q=>q.getAttribute("aria-pressed")==="true");etapa=+p.dataset.min;mostra(p,false)}
+/* régua da escala: horas da véspera ao dia seguinte, com o plantão como uma faixa */
+function regua(){const g=document.getElementById("regua"),eixo=g.querySelector(".eixo"),bl=g.querySelector(".bloco"),dias=[...g.querySelectorAll(".dias span")],vert=innerWidth<=760,W=vert?g.clientHeight:g.clientWidth;
+ const pos=t=>t<0?W*.035:W*(vert?.16:.13)+(t-12)/48*W*(vert?.8:.86); // de 12h da véspera a 12h do dia seguinte
+ const A=vert?0:112; // altura do eixo no computador
+ if(!vert){eixo.style.top=A+"px";eixo.style.bottom=""}
+ eixo.replaceChildren(...[24,48].map(t=>{const i=document.createElement("i");i.style[vert?"top":"left"]=pos(t)+"px";return i}),...[W*(vert?.1:.085)].map(x=>{const i=document.createElement("i");i.className="q";i.style[vert?"top":"left"]=x+"px";return i}));
+ const a=pos(31),b=pos(43);if(vert){bl.style.top=a+"px";bl.style.height=(b-a)+"px";bl.style.left="";bl.style.width=""}else{bl.style.left=a+"px";bl.style.width=(b-a)+"px";bl.style.top=(A-15)+"px";bl.style.height=""}
+ [[-14,-14],[12,24],[24,48],[48,60]].forEach(([x0,x1],i)=>{const sp=dias[i];if(vert){sp.style.top=(i?pos(x0)+6:0)+"px"}else{sp.style.left=(i?pos(x0)+8:0)+"px";sp.style.top=(A+104)+"px"}});
+ passos.forEach((p,i)=>{const x=pos(+p.dataset.t);if(vert){p.classList.remove("cima","baixo","dir");p.style.top=(x-14)+"px";p.style.left="";return}
+  const cima=i%2===0,dir=x+200>W;p.classList.toggle("cima",cima);p.classList.toggle("baixo",!cima);p.classList.toggle("dir",dir);
+  p.style.left=dir?"auto":(x-10)+"px";p.style.right=dir?(W-x-10)+"px":"auto";p.style.top="";
+  const h=p.offsetHeight;if(cima){p.style.top=(A-22-h)+"px";p.style.setProperty("--h",(22-6)+"px")}else{p.style.top=(A+22)+"px";p.style.setProperty("--h",(22-6)+"px")}})}
 document.getElementById("falar").onclick=()=>{document.getElementById("aviso").textContent="O canal de contato entra aqui no final."};
-const refaz=()=>{mede();trilho()};let lw=innerWidth,lh=innerHeight;
+const refaz=()=>{regua();trilho();mede()};let lw=innerWidth,lh=innerHeight;
 addEventListener("resize",()=>{if(innerWidth===lw&&Math.abs(innerHeight-lh)<160&&matchMedia("(pointer:coarse)").matches)return;lw=innerWidth;lh=innerHeight;refaz()}); // a barra do navegador do celular abre e fecha sem refazer tudo
 refaz();document.fonts.ready.then(refaz);
 })();
