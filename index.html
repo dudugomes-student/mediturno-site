@@ -119,6 +119,7 @@ section{padding-inline:var(--m)}
 .grupo dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,4vw,64px)}
 .grupo dt{font-size:19px;font-weight:600;letter-spacing:-.01em}
 .grupo dd{margin:4px 0 0;font-size:17px;color:var(--texto);line-height:1.5;max-width:30em}
+.abre-g{all:unset;display:block;cursor:default}.abre-g .qt{display:none}.abre-g:focus-visible{outline:3px solid var(--laranja);outline-offset:4px;border-radius:6px}
 /* escala sem caos: material de apoio, um degrau abaixo */
 .caos{padding-block:clamp(50px,5vw,80px) clamp(90px,10vw,150px)}
 .caos header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
@@ -151,15 +152,19 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:0 var(--m) 34
  .barra{top:12px;gap:14px;font-size:15px;height:58px;padding:0 8px 0 10px}.barra svg{height:34px}.barra .tecla{font-size:15px;padding:0 14px}
  .abre{min-height:max(100svh,600px);padding-top:6svh}
  .a1{--t:104vw;left:44vw;top:61%}.a2{--t:44vw;left:-11vw;top:13%}.a3{--t:88vw;left:-66vw;top:70%;--b:6px}.a4{--t:15vw;left:44vw;top:15.5%}.a5{--t:25vw;left:70vw;top:17%}.a6{display:none}
-  .dois{grid-template-columns:1fr;gap:36px;max-width:420px}.grupo{grid-template-columns:1fr;gap:20px}.grupo dl{grid-template-columns:1fr;gap:22px}
- .faz{display:flex;flex-direction:column;min-height:0;padding-block:60px 70px}.faz .tx{display:contents}.faz h2{order:1}.faz .dica{order:2}.painel{display:none}.regua{order:4;align-self:stretch;height:auto;margin-top:20px}.marcos{display:flex;flex-direction:column;padding:8px 0 24px 112px}
- .eixo{left:92px;right:auto;top:0;bottom:0;width:2px;height:auto}.eixo i{width:16px;height:2px;left:-7px;top:auto}.eixo i.q{width:30px;height:2px;left:-14px;transform:skewY(-22deg)}
- .bloco{left:87px!important;width:12px!important;height:auto;border-radius:6px}.bloco span{display:none}.dias span{left:0!important;width:80px;white-space:normal;font-size:15px;line-height:1.25}
+  .dois{grid-template-columns:1fr;gap:36px;max-width:420px}.grupo{grid-template-columns:1fr;gap:12px;margin-top:8px}.grupo:first-of-type{margin-top:36px}.grupo dl{grid-template-columns:1fr;gap:22px;padding-bottom:20px}
+ .abre-g{display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer;width:100%;box-sizing:border-box}.abre-g .qt{display:block;margin-left:auto;font-size:15px;letter-spacing:0;color:var(--texto)}
+ .abre-g::after{content:"";width:9px;height:9px;border-right:2px solid var(--tinta);border-bottom:2px solid var(--tinta);rotate:45deg;translate:0 -3px;transition:rotate .3s var(--sai),translate .3s var(--sai)}
+ .grupo.fechado .abre-g::after{rotate:-45deg;translate:-2px 0}.grupo.fechado dl{display:none}
+ .faz{display:flex;flex-direction:column;min-height:0;padding-block:60px 70px}.faz .tx{display:contents}.faz h2{order:1}.faz .dica{order:2}.painel{display:none}.regua{order:4;align-self:stretch;height:auto;margin-top:20px}.marcos{display:flex;flex-direction:column;padding:8px 0 24px 124px}
+ .eixo{left:104px;right:auto;top:0;bottom:0;width:2px;height:auto}.eixo i{width:16px;height:2px;left:-7px;top:auto}.eixo i.q{width:30px;height:2px;left:-14px;transform:skewY(-22deg)}
+ .bloco{left:99px!important;width:12px!important;height:auto;border-radius:6px}.bloco span{display:none}.dias span{display:none}.dias span:nth-child(3){display:block;left:124px!important;width:auto;font-size:15px;line-height:1.25}
+ .regua .b1{position:sticky;top:calc(50svh - 44px);--t:88px;width:88px;margin:0;order:0;z-index:3;left:auto;justify-self:start}.regua .b1~.marcos{margin-top:-88px}
  .passo,.passo.dir{position:relative;left:auto!important;right:auto!important;top:auto!important;max-width:none;text-align:left;align-items:flex-start;margin:0;padding:6px 10px 6px 0}.passo::after,.passo.dir::after{left:-25px;right:auto;top:12px!important;bottom:auto!important}
  .passo[aria-pressed="true"] .ds{position:static;width:auto;height:auto;clip-path:none;white-space:normal;font-size:17px;color:var(--texto);line-height:1.45;margin-top:4px}.passo .ds,.passo .rc{font-size:0}.passo[aria-pressed="true"] .ds{font-size:17px}
  .passo[aria-pressed="true"] .rc{position:static;width:auto;height:auto;clip-path:none;white-space:normal;font-size:15px;color:var(--tinta);font-weight:500;line-height:1.45;margin-top:6px}.faz h2{font-size:clamp(33px,10vw,64px)}
  .b1{--t:72vw;order:3;margin:24px auto 8px}
- .quem h2{font-size:8.2vw}.fim h2{font-size:15vw}
+ .quem{text-align:left}.quem h2{font-size:8.2vw}.fim{justify-items:start;text-align:left}.cerco{justify-items:start}.fim h2{font-size:15vw}
  .trilho{-webkit-mask:linear-gradient(#000,#000) 92px 0/100% 100% no-repeat,linear-gradient(transparent,#000 6%,#000 82%,transparent) 0 0/92px 100% no-repeat;mask:linear-gradient(#000,#000) 92px 0/100% 100% no-repeat,linear-gradient(transparent,#000 6%,#000 82%,transparent) 0 0/92px 100% no-repeat}
  .trilho{height:auto;margin-top:34px}.pil{display:grid;gap:44px;padding:200px 0 0 92px}.pil li{position:static;width:auto}.pil li.dir{text-align:left}.improviso{left:92px;top:58px}
  .fim{min-height:150vw}
@@ -215,8 +220,8 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:0 var(--m) 34
  <h2 class="v">A plataforma inteira</h2>
  <p class="sub v" style="--i:1">Do cadastro do médico ao pagamento do plantão.</p>
  <div class="grupo">
-  <h3 class="v" style="--i:2">Equipe</h3>
-  <dl>
+  <h3 class="v" style="--i:2"><button type="button" class="abre-g" aria-controls="g0">Equipe<span class="qt">6 funções</span></button></h3>
+  <dl id="g0">
    <div class="v" style="--i:3"><dt>Cadastro de profissionais</dt><dd>O cadastro completo de cada profissional.</dd></div>
    <div class="v" style="--i:4"><dt>Gestão de contratos</dt><dd>Contratos de hospitais, unidades e médicos num só lugar.</dd></div>
    <div class="v" style="--i:5"><dt>Drive online</dt><dd>Os documentos de todos guardados na nuvem.</dd></div>
@@ -226,16 +231,16 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:0 var(--m) 34
   </dl>
  </div>
  <div class="grupo">
-  <h3 class="v" style="--i:2">Escala</h3>
-  <dl>
+  <h3 class="v" style="--i:2"><button type="button" class="abre-g" aria-controls="g1">Escala<span class="qt">3 funções</span></button></h3>
+  <dl id="g1">
    <div class="v" style="--i:3"><dt>Sistema de escala</dt><dd>Escala com app para iPhone e Android, onde o médico anuncia, pega e troca plantões.</dd></div>
    <div class="v" style="--i:4"><dt>Check-in e check-out</dt><dd>Entrada e saída registradas no local de trabalho, pela geolocalização.</dd></div>
    <div class="v" style="--i:5"><dt>Alertas de não conformidade</dt><dd>Um painel que avisa o que saiu da regra.</dd></div>
   </dl>
  </div>
  <div class="grupo">
-  <h3 class="v" style="--i:2">Pagamento</h3>
-  <dl>
+  <h3 class="v" style="--i:2"><button type="button" class="abre-g" aria-controls="g2">Pagamento<span class="qt">5 funções</span></button></h3>
+  <dl id="g2">
    <div class="v" style="--i:3"><dt>Fechamento de produção</dt><dd>O cálculo das horas e dos plantões realizados.</dd></div>
    <div class="v" style="--i:4"><dt>Remessa CNAB</dt><dd>O arquivo de pagamento pronto para o banco.</dd></div>
    <div class="v" style="--i:5"><dt>Recibos no app</dt><dd>Cada pagamento com o recibo no celular do médico.</dd></div>
@@ -320,7 +325,7 @@ function quadro(t,tudo){pedido=0;mede_ritmo(t,t-antes);const dt=limita(t-antes,1
   const ent=rm||tudo?1:limita((t-o.ini)/1700,0,1),fase=t%CICLO,pulsa=o.pulso&&!rm&&fase<PULSO;
   if(!o.sujo&&!pulsa&&!o.apaga&&!tudo)continue;o.sujo=false;o.apaga=pulsa;
   let move=ent<1||pulsa;
-  const d=limita((o.topo+o.w/2-S-H/2)/H,-1.4,1.4);
+  const d=o.preso?0:limita((o.topo+o.w/2-S-H/2)/H,-1.4,1.4);
   if(!rm&&o.abre)o.el.style.transform=`translate3d(0,${(-S*o.v*(innerWidth<=760?.4:1)).toFixed(1)}px,0)`;
   if(!o.pega){o.gy+=o.wy*dt;o.gp+=o.wp*dt;const f=Math.pow(.93,dt);o.wy*=f;o.wp*=f;
    const alvo=Math.round(o.gy/VOLTA)*VOLTA,m=rm?1:1-Math.pow(.965,dt);if(Math.abs(o.wy)<.02)o.gy+=(alvo-o.gy)*m;o.gp-=o.gp*m;
@@ -329,7 +334,7 @@ function quadro(t,tudo){pedido=0;mede_ritmo(t,t-antes);const dt=limita(t-antes,1
   if(o.el.id==="ponto"){const alvo=etapa==null?ag:etapa;if(o.mostra==null)o.mostra=alvo;let dd=((alvo-o.mostra)%720+720)%720;if(dd>360)dd-=720;
    if(Math.abs(dd)>.05&&!rm){o.mostra+=dd*(1-Math.pow(.9,dt));move=true}else o.mostra=alvo;mm=o.mostra}
   const m=((mm%60)+60)%60,h=mm/60;
-  const r=Relogio.desenha(o.c,{yaw:o.y+(rm?0:d*.55-(1-suave(ent))*2.2)+o.gy,pitch:o.p+(rm?0:d*.18)+o.gp,roll:o.r,hora:h,minuto:m,pulso:pulsa?fase/PULSO:-1});
+  const r=Relogio.desenha(o.c,{yaw:(o.preso?-.2:o.y)+(rm?0:d*.55-(1-suave(ent))*2.2)+o.gy,pitch:o.p+(rm?0:d*.18)+o.gp,roll:o.r,hora:h,minuto:m,pulso:pulsa?fase/PULSO:-1});
   if(r===false){doc.classList.add("sem3d");return}
   if(move){o.sujo=true;segue=true}}
  if(segue)acorda()}
@@ -383,9 +388,15 @@ function regua(){const g=document.getElementById("regua"),eixo=g.querySelector("
   const h=p.offsetHeight;if(cima){p.style.top=(A-22-h)+"px";p.style.setProperty("--h",(22-6)+"px")}else{p.style.top=(A+22)+"px";p.style.setProperty("--h",(22-6)+"px")}});
  if(vert){const y=i=>passos[i].offsetTop+17,mid=(a,b)=>(y(a)+y(b))/2;
   eixo.replaceChildren(...[mid(1,2),mid(3,4)].map(v=>{const e=document.createElement("i");e.style.top=v+"px";return e}),Object.assign(document.createElement("i"),{className:"q",style:`top:${mid(0,1)}px`}));
-  bl.style.top=y(2)+"px";bl.style.height=(y(3)-y(2))+"px";[y(0)-10,mid(0,1)+8,mid(1,2)+8,mid(3,4)+8].forEach((v,i)=>dias[i].style.top=v+"px")}}
+  bl.style.top=y(2)+"px";bl.style.height=(y(3)-y(2))+"px";[y(0)-10,mid(0,1)+8,passos[2].offsetTop-26,mid(3,4)+8].forEach((v,i)=>dias[i].style.top=v+"px")}}
 document.getElementById("falar").onclick=()=>{document.getElementById("aviso").textContent="O canal de contato entra aqui no final."};
-const refaz=()=>{regua();trilho();mede()};let lw=innerWidth,lh=innerHeight;
+const ponto=document.getElementById("ponto"),casaPonto=ponto.nextElementSibling;
+function lugarPonto(){const g=document.getElementById("regua"),vert=innerWidth<=760,o=R.find(q=>q.el===ponto);if(o&&o.preso!==vert){o.preso=vert;suja(o)}if(vert&&ponto.parentNode!==g)g.prepend(ponto);else if(!vert&&ponto.parentNode===g)casaPonto.before(ponto)}
+const grupos=[...document.querySelectorAll(".grupo")];let modoG=null;
+function lugarGrupos(){const m=innerWidth<=760;if(m===modoG)return;modoG=m;
+ grupos.forEach((g,i)=>{const b=g.querySelector(".abre-g");if(m){g.classList.toggle("fechado",i>0);b.setAttribute("aria-expanded",String(i===0));b.tabIndex=0}else{g.classList.remove("fechado");b.removeAttribute("aria-expanded");b.tabIndex=-1}})}
+grupos.forEach(g=>g.querySelector(".abre-g").addEventListener("click",()=>{if(!modoG)return;const f=g.classList.toggle("fechado");g.querySelector(".abre-g").setAttribute("aria-expanded",String(!f));mede();suja()}));
+const refaz=()=>{lugarPonto();lugarGrupos();regua();trilho();mede()};let lw=innerWidth,lh=innerHeight;
 addEventListener("resize",()=>{if(innerWidth===lw&&Math.abs(innerHeight-lh)<160&&matchMedia("(pointer:coarse)").matches)return;lw=innerWidth;lh=innerHeight;refaz()}); // a barra do navegador do celular abre e fecha sem refazer tudo
 refaz();document.fonts.ready.then(refaz);
 })();
