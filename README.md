@@ -11,11 +11,11 @@ Site estático, sem build. Abra `index.html` ou publique a pasta como está (Git
 
 ## Antes de divulgar
 
-- [ ] Contato: ligar o botão "Contato" a um WhatsApp ou e-mail (hoje mostra um aviso).
+- [x] Contato: WhatsApp (11) 93758-5360 no botão "Conversar no WhatsApp", no telefone abaixo dele e no rodapé.
 - [ ] Confirmar antecipação de plantão e pagamento à vista (seções "Um plantão" e "Para quem").
 - [ ] Domínio: em Settings → Pages → Custom domain.
 - [ ] Remover `<meta name="robots" content="noindex">` do `index.html` para o Google indexar.
-- [ ] Trocar `og:image` por endereço completo (`https://seu-dominio/og.jpg`) para a imagem aparecer ao compartilhar.
+- [ ] `og:image` aponta para o endereço do GitHub Pages; ao ligar o domínio, trocar por `https://seu-dominio/og.jpg`.
 
 ## Desempenho
 
