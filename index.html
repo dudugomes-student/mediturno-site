@@ -53,6 +53,7 @@ section{padding-inline:var(--m)}
 .rel.pega{cursor:grabbing}.rel.longe{pointer-events:none}
 
 .fundos{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:0;pointer-events:none}.fundos canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fundos.parado{background:url(cetim.webp) center/cover no-repeat}@media (orientation:portrait){.fundos.parado{background-image:url(cetim-m.webp)}}
 
 /* abertura */
 .abre{min-height:max(100svh,700px);display:grid;place-content:center;justify-items:center;text-align:center;z-index:1}
@@ -305,7 +306,7 @@ function montaFundo(){
  luzSuja=true}
 function pintaFundo(t){if(!fc)return;const A=fc.alvo;if(A&&Fundo.pronto()){if(fc.width!==A.w||fc.height!==A.h){fc.width=A.w;fc.height=A.h}fc.k=A.k} /* com o 3D caído, a última imagem fica na tela */const rm=calmo.matches; // uma tela fixa, desenhada na posição da rolagem: sem emendas e sem trecho vazio
  const r=Fundo.desenha(fc,{y0:scrollY,dpr:fc.k,pagina:pagina.offsetHeight,largura:innerWidth,tela:innerHeight,calmas,tempo:rm?40:40+t/1000});
- if(r===false){caixa.style.display="none";fc=null}}
+ if(r===false){caixa.classList.add("parado");fc.remove();fc=null}}
 const acorda=()=>{if(!pedido&&!document.hidden)pedido=requestAnimationFrame(quadro)};
 const suja=o=>{o?o.sujo=true:(luzSuja=true,R.forEach(q=>q.sujo=true));acorda()};
 const mede=()=>{for(const o of R){const b=parseFloat(getComputedStyle(o.el).getPropertyValue("--b"))||0,w=o.el.offsetWidth,n=Math.round(limita(w*(b>3?.5:Math.min(devicePixelRatio||1,2)),60,1400));
@@ -339,7 +340,7 @@ document.addEventListener("visibilitychange",()=>suja());calmo.addEventListener(
 let pano=0;function reinicia(){clearInterval(pano);pano=setInterval(()=>{if(!calmo.matches&&!document.hidden){luzSuja=true;acorda()}},1000/NIVEL[nivel].fps)}reinicia(); // o pano anda devagar: 24, 18 ou 12 quadros por segundo
 window.__qual=()=>({nivel,ritmo,k:fc&&fc.k});
 if(/diag/.test(location.search)){const d=document.createElement("pre");d.style.cssText="position:fixed;left:8px;bottom:8px;z-index:99;background:#fff;color:#000;font:13px/1.4 monospace;padding:8px;max-width:90vw;white-space:pre-wrap";document.body.append(d);
- setInterval(()=>{const g=document.createElement("canvas").getContext("webgl2");d.textContent=`fundo: ${caixa.style.display==="none"?"desligado":"ligado"} ${Fundo.erro||""}\ncanvas: ${fc?fc.width+"x"+fc.height:"nenhum"} nivel ${nivel} ritmo ${ritmo.toFixed(1)}\nwebgl2: ${!!g} ${g?g.getParameter(g.VERSION):""}`},1000)}
+ setInterval(()=>{const g=document.createElement("canvas").getContext("webgl2");d.textContent=`fundo: ${caixa.classList.contains("parado")?"imagem parada":"shader"} ${Fundo.erro||""}\ncanvas: ${fc?fc.width+"x"+fc.height:"nenhum"} nivel ${nivel} ritmo ${ritmo.toFixed(1)}\nwebgl2: ${!!g} ${g?g.getParameter(g.VERSION):""}`},1000)}
 setInterval(()=>{R.forEach(o=>o.sujo=true);acorda()},5000); // ponteiro de minuto
 setInterval(()=>{if(!calmo.matches&&performance.now()%CICLO<PULSO)acorda()},300);
 window.__quadro=()=>{mede();quadro(performance.now(),true)};
