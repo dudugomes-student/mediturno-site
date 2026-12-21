@@ -309,8 +309,15 @@ function montaFundo(){
   {x:fx,y:fy,r:cabe(fx,fy,".cerco h2,.cerco .tecla")+(mob?10:22),forca:1}];
  if(!mob){const r=Math.min(q.h/2-6,W*.175)*.5;calmas.push({x:0,y:q.y+q.h/2,r,forca:.4},{x:W,y:q.y+q.h/2,r,forca:.4})}
  luzSuja=true}
+/* cursor: o pano da seda vai atrás dele, devagar (só com mouse; no toque o pano fica quieto) */
+const cursor={cx:0,cy:0,x:0,y:0,a:0,dentro:false,ult:0};
+addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;if(!cursor.dentro){cursor.x=e.clientX;cursor.y=e.clientY+scrollY}cursor.cx=e.clientX;cursor.cy=e.clientY;cursor.dentro=true},{passive:true});
+document.documentElement.addEventListener("mouseleave",()=>{cursor.dentro=false});
+function andaCursor(t){const dt=Math.min(.1,cursor.ult?(t-cursor.ult)/1000:0);cursor.ult=t;const k=1-Math.exp(-dt*3.5);
+ if(cursor.dentro){cursor.x+=(cursor.cx-cursor.x)*k;cursor.y+=(cursor.cy+scrollY-cursor.y)*k;cursor.a+=(1-cursor.a)*(1-Math.exp(-dt*2))}else cursor.a*=Math.exp(-dt*1.5);
+ return[cursor.x,cursor.y,cursor.a]}
 function pintaFundo(t){if(!fc)return;const A=fc.alvo;if(A&&Fundo.pronto()){if(fc.width!==A.w||fc.height!==A.h){fc.width=A.w;fc.height=A.h}fc.k=A.k} /* com o 3D caído, a última imagem fica na tela */const rm=calmo.matches; // uma tela fixa, desenhada na posição da rolagem: sem emendas e sem trecho vazio
- const r=Fundo.desenha(fc,{y0:scrollY,dpr:fc.k,pagina:pagina.offsetHeight,largura:innerWidth,tela:innerHeight,calmas,tempo:rm?40:40+t/1000});
+ const r=Fundo.desenha(fc,{y0:scrollY,dpr:fc.k,pagina:pagina.offsetHeight,largura:innerWidth,tela:innerHeight,calmas,tempo:rm?40:40+t/1000,rato:rm?[0,0,0]:andaCursor(t)});
  if(r===false){caixa.classList.add("parado");fc.remove();fc=null}}
 const acorda=()=>{if(!pedido&&!document.hidden)pedido=requestAnimationFrame(quadro)};
 const suja=o=>{o?o.sujo=true:(luzSuja=true,R.forEach(q=>q.sujo=true));acorda()};
