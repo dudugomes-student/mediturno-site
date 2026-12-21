@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="400 280 800 690" role="img" aria-label="MediTurno">
+  <defs>
+    <linearGradient id="mt-ouro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9983A"/><stop offset=".5" stop-color="#F6B847"/><stop offset="1" stop-color="#D9983A"/></linearGradient>
+    <linearGradient id="mt-ouro-ponteiro" gradientUnits="userSpaceOnUse" x1="800" y1="625" x2="978" y2="464"><stop offset="0" stop-color="#D9983A"/><stop offset=".55" stop-color="#F8BC49"/><stop offset="1" stop-color="#D9983A"/></linearGradient>
+    <mask id="mt-vao" maskUnits="userSpaceOnUse" x="400" y="280" width="800" height="690">
+      <rect x="400" y="280" width="800" height="690" fill="#fff"/>
+      <path d="M440 737H518Q530 734 538 718L562 665" fill="none" stroke="#000" stroke-width="56"/>
+      <path d="M1040 712H1200V759H1040Z" fill="#000"/>
+    </mask>
+    <clipPath id="mt-corte"><path d="M400 280H1200V970H609V786Q598 765 597 735V500H400Z"/></clipPath>
+  </defs>
+  <g id="aro" mask="url(#mt-vao)" fill="#3C3C3C">
+    <path id="aro-externo" fill-rule="evenodd" d="M467 625a333 334.500 0 1 0 666 0a333 334.500 0 1 0-666 0ZM494 624.500a313.500 311.500 0 1 0 627 0a313.500 311.500 0 1 0-627 0Z"/>
+    <path id="aro-interno" d="M695 352A294.5 294.5 0 1 1 832 917A292.6 292.6 0 1 0 695 352Z"/>
+  </g>
+  <path id="aro-base" fill="#3C3C3C" d="M496.500 761Q520 761 540 752Q553 796 584 838Q608 868 640 890L600 872L560 830L502 772Z"/>
+  <g id="marcas-ouro" fill="#E5A63F">
+    <rect x="794" y="329" width="14" height="53" rx="7"/><rect x="1042" y="617" width="54" height="14" rx="7"/>
+    <rect x="794" y="867" width="14" height="53" rx="7"/><rect x="506" y="617" width="54" height="14" rx="7"/>
+  </g>
+  <g id="marcas-grafite" stroke="#3C3C3C" stroke-width="10" stroke-linecap="round">
+    <path d="M947 377L930 405"/><path d="M1052 480L1023 496"/><path d="M931 845L950 877"/><path d="M552 480L580 496"/>
+  </g>
+  <path id="ponteiro-minuto" fill="#3C3C3C" d="M652 376A6 6 0 0 1 662.500 370L728 482Q760 541 805 598L786 625Q775 622 770 607Q742 540 711 482Z"/>
+  <path id="ponteiro-hora" fill="url(#mt-ouro-ponteiro)" fill-rule="evenodd" d="M973.500 460A6 6 0 0 1 982 468.500L872 574Q846 600 830 626Q824 628 819 632A20.500 20.500 0 1 1 791 606Q818 590 845 567ZM789 624a12 12 0 1 0 24 0a12 12 0 1 0-24 0Z"/>
+  <g id="pulso" fill="none" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+    <path id="pulso-entrada" fill="#3C3C3C" d="M414 733.500Q460 726 512 726V747Q460 747 414 740.500Q406 737 414 733.500Z"/>
+    <path id="pulso-grafite" stroke="#3C3C3C" d="M510 736.500Q529 736 538 720L562 665Q580 710 599 785"/>
+    <path id="pulso-laranja" clip-path="url(#mt-corte)" stroke="#FD8113" d="M600 778L645 530L685 880L734 671L780 782L803 744Q807 736 814 736"/>
+    <path id="pulso-saida" fill="#FD8113" d="M812 726Q1010 727 1188 734.500Q1193 736.500 1188 738.500Q1010 746 812 746.500Z"/>
+  </g>
+</svg>
