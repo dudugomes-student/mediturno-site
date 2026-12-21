@@ -74,8 +74,10 @@ section{padding-inline:var(--m)}
 .painel{margin-top:clamp(28px,3vw,48px);min-height:9.5em}
 .painel .pq{font-size:18px;font-weight:500;color:var(--texto);font-variant-numeric:tabular-nums}
 .painel .pt{font-size:clamp(30px,2.8vw,44px);letter-spacing:-.035em;line-height:1.1;margin-top:4px}
+.painel .pr{font-size:16px;color:var(--tinta);font-weight:500;margin-top:14px;max-width:30em;line-height:1.5}
+.painel .pr::before{content:"Na plataforma: ";font-weight:400;color:var(--texto)}
 .painel .pd{font-size:19px;color:var(--texto);margin-top:10px;max-width:26em;line-height:1.5}
-.painel.troca p{animation:sobe .5s var(--sai) both}.painel.troca .pt{animation-delay:.05s}.painel.troca .pd{animation-delay:.1s}
+.painel.troca p{animation:sobe .5s var(--sai) both}.painel.troca .pt{animation-delay:.05s}.painel.troca .pd{animation-delay:.1s}.painel.troca .pr{animation-delay:.15s}
 .b1{position:relative;--t:min(100%,58svh,600px);justify-self:center}
 .regua{grid-column:1/-1;position:relative;height:250px;margin-top:clamp(36px,4vw,64px);z-index:2}
 .eixo{position:absolute;left:0;right:0;height:2px;background:rgb(38 39 42/.22)}
@@ -87,7 +89,7 @@ section{padding-inline:var(--m)}
 .passo.dir{text-align:right;align-items:flex-end;margin-left:0;margin-right:-10px}
 .passo .qd{font-size:16px;font-weight:500;color:var(--texto);font-variant-numeric:tabular-nums}
 .passo .tt{font-size:clamp(19px,1.5vw,22px);letter-spacing:-.02em;line-height:1.2;color:var(--tinta)}
-.passo .ds,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.passo .ds,.passo .rc,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .passo::after{content:"";position:absolute;left:5px;width:10px;height:10px;border-radius:50%;background:#9a9ca3;box-shadow:0 0 0 4px rgb(255 255 255/.75);transition:background .3s,scale .3s var(--sai)}
 .passo.dir::after{left:auto;right:5px}
 .passo.cima::after{top:calc(100% + var(--h))}.passo.baixo::after{bottom:calc(100% + var(--h))}
@@ -106,6 +108,15 @@ section{padding-inline:var(--m)}
 .quem h2 span{display:block}
 .quem p{font-size:clamp(19px,1.6vw,25px);color:var(--texto);margin-top:22px;text-wrap:balance}
 
+/* plataforma: ficha técnica, sem cards */
+.plat{padding-block:clamp(70px,8vw,140px) clamp(60px,6vw,110px);z-index:2}
+.plat h2{font-size:clamp(38px,4.6vw,80px);letter-spacing:-.045em;line-height:1.04}
+.plat .sub{font-size:clamp(18px,1.5vw,22px);color:var(--texto);margin-top:12px}
+.grupo{display:grid;grid-template-columns:minmax(160px,.7fr) 2.3fr;gap:24px clamp(32px,5vw,96px);margin-top:clamp(48px,5vw,80px)}
+.grupo h3{font-size:clamp(26px,2.4vw,40px);font-weight:400;letter-spacing:-.035em;line-height:1.1}
+.grupo dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,4vw,64px)}
+.grupo dt{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.grupo dd{margin:4px 0 0;font-size:17px;color:var(--texto);line-height:1.5;max-width:30em}
 /* escala sem caos: material de apoio, um degrau abaixo */
 .caos{padding-block:clamp(50px,5vw,80px) clamp(90px,10vw,150px)}
 .caos header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
@@ -138,12 +149,13 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:0 var(--m) 34
  .barra{top:12px;gap:14px;font-size:15px;height:58px;padding:0 8px 0 10px}.barra svg{height:34px}.barra .tecla{font-size:15px;padding:0 14px}
  .abre{min-height:max(100svh,600px);padding-top:6svh}
  .a1{--t:104vw;left:44vw;top:61%}.a2{--t:44vw;left:-11vw;top:13%}.a3{--t:88vw;left:-66vw;top:70%;--b:6px}.a4{--t:15vw;left:44vw;top:15.5%}.a5{--t:25vw;left:70vw;top:17%}.a6{display:none}
-  .dois{grid-template-columns:1fr;gap:36px;max-width:420px}
- .faz{display:flex;flex-direction:column;min-height:0;padding-block:60px 70px}.faz .tx{display:contents}.faz h2{order:1}.faz .dica{order:2}.painel{display:none}.regua{order:4;align-self:stretch;height:660px;margin-top:20px}
+  .dois{grid-template-columns:1fr;gap:36px;max-width:420px}.grupo{grid-template-columns:1fr;gap:20px}.grupo dl{grid-template-columns:1fr;gap:22px}
+ .faz{display:flex;flex-direction:column;min-height:0;padding-block:60px 70px}.faz .tx{display:contents}.faz h2{order:1}.faz .dica{order:2}.painel{display:none}.regua{order:4;align-self:stretch;height:auto;margin-top:20px}.marcos{display:flex;flex-direction:column;padding:8px 0 24px 112px}
  .eixo{left:92px;right:auto;top:0;bottom:0;width:2px;height:auto}.eixo i{width:16px;height:2px;left:-7px;top:auto}.eixo i.q{width:30px;height:2px;left:-14px;transform:skewY(-22deg)}
  .bloco{left:87px!important;width:12px!important;height:auto;border-radius:6px}.bloco span{display:none}.dias span{left:0!important;width:80px;white-space:normal;font-size:15px;line-height:1.25}
- .passo,.passo.dir{left:112px!important;right:0;max-width:none;text-align:left;align-items:flex-start;margin:0}.passo::after,.passo.dir::after{left:-25px;right:auto;top:14px!important;bottom:auto!important}
- .passo[aria-pressed="true"] .ds{position:static;width:auto;height:auto;clip-path:none;white-space:normal;font-size:17px;color:var(--texto);line-height:1.45;margin-top:4px}.passo .ds{font-size:0}.passo[aria-pressed="true"] .ds{font-size:17px}.faz h2{font-size:clamp(33px,10vw,64px)}
+ .passo,.passo.dir{position:relative;left:auto!important;right:auto!important;top:auto!important;max-width:none;text-align:left;align-items:flex-start;margin:0;padding:6px 10px 6px 0}.passo::after,.passo.dir::after{left:-25px;right:auto;top:12px!important;bottom:auto!important}
+ .passo[aria-pressed="true"] .ds{position:static;width:auto;height:auto;clip-path:none;white-space:normal;font-size:17px;color:var(--texto);line-height:1.45;margin-top:4px}.passo .ds,.passo .rc{font-size:0}.passo[aria-pressed="true"] .ds{font-size:17px}
+ .passo[aria-pressed="true"] .rc{position:static;width:auto;height:auto;clip-path:none;white-space:normal;font-size:15px;color:var(--tinta);font-weight:500;line-height:1.45;margin-top:6px}.faz h2{font-size:clamp(33px,10vw,64px)}
  .b1{--t:72vw;order:3;margin:24px auto 8px}
  .quem h2{font-size:8.2vw}.fim h2{font-size:15vw}
  .trilho{-webkit-mask:linear-gradient(#000,#000) 92px 0/100% 100% no-repeat,linear-gradient(transparent,#000 6%,#000 82%,transparent) 0 0/92px 100% no-repeat;mask:linear-gradient(#000,#000) 92px 0/100% 100% no-repeat,linear-gradient(transparent,#000 6%,#000 82%,transparent) 0 0/92px 100% no-repeat}
@@ -174,17 +186,17 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:0 var(--m) 34
  <div class="tx">
   <h2 class="v">Um plantão, do começo ao fim</h2>
   <p class="dica v" style="--i:1">Toque num momento da escala e o relógio mostra a hora.</p>
-  <div class="painel v" style="--i:2" aria-hidden="true"><p class="pq"></p><p class="pt"></p><p class="pd"></p></div>
+  <div class="painel v" style="--i:2" aria-hidden="true"><p class="pq"></p><p class="pt"></p><p class="pd"></p><p class="pr"></p></div>
  </div>
  <div class="rel b1" id="ponto" data-y="-.42" data-p=".12" data-r="-.04" data-v=".1" aria-label="Relógio MediTurno. Mostra a hora do momento escolhido na escala. Use as setas para girar."><img src="relogio.webp" alt="" width="900" height="900"></div>
  <div class="regua v" style="--i:3" id="regua">
   <div class="eixo" aria-hidden="true"></div><div class="bloco" aria-hidden="true"><span>Plantão das 7h às 19h</span></div><div class="dias" aria-hidden="true"><span>Dias antes</span><span>Véspera</span><span>Dia do plantão</span><span>Dia seguinte</span></div>
   <ol class="marcos">
-   <li><button type="button" class="passo" data-min="600" data-t="-14.000" aria-pressed="false"><span class="qd">10h, dias antes</span> <span class="tt">A vaga entra na escala<span class="sr">.</span></span> <span class="ds">O radar procura médicos pela especialidade e pela região.</span></button></li>
-   <li><button type="button" class="passo" data-min="1120" data-t="18.667" aria-pressed="false"><span class="qd">18h40, véspera</span> <span class="tt">Alguém não pode ir<span class="sr">.</span></span> <span class="ds">Outro médico pega o plantão pelo app.</span></button></li>
-   <li><button type="button" class="passo" data-min="422" data-t="31.033" aria-pressed="true"><span class="qd">7h02</span> <span class="tt">Entrada<span class="sr">.</span></span> <span class="ds">O ponto é confirmado pela localização do médico.</span></button></li>
-   <li><button type="button" class="passo" data-min="1145" data-t="43.083" aria-pressed="false"><span class="qd">19h05</span> <span class="tt">Saída<span class="sr">.</span></span> <span class="ds">As horas do plantão entram no fechamento.</span></button></li>
-   <li><button type="button" class="passo" data-min="540" data-t="57.000" aria-pressed="false"><span class="qd">9h, dia seguinte</span> <span class="tt">Pagamento<span class="sr">.</span></span> <span class="ds">O recibo chega no app, e o médico pode receber o plantão antes.</span></button></li>
+   <li><button type="button" class="passo" data-min="600" data-rec="Gestão de vagas · Pesquisa por radar · Sistema de escala" data-t="-14.000" aria-pressed="false"><span class="qd">10h, dias antes</span> <span class="tt">A vaga entra na escala<span class="sr">.</span></span> <span class="ds">O radar procura médicos pela especialidade e pela região.</span><span class="rc"> Na plataforma: Gestão de vagas · Pesquisa por radar · Sistema de escala.</span></button></li>
+   <li><button type="button" class="passo" data-min="1120" data-rec="Sistema de escala no app · Chat da equipe" data-t="18.667" aria-pressed="false"><span class="qd">18h40, véspera</span> <span class="tt">Alguém não pode ir<span class="sr">.</span></span> <span class="ds">Outro médico pega o plantão pelo app.</span><span class="rc"> Na plataforma: Sistema de escala no app · Chat da equipe.</span></button></li>
+   <li><button type="button" class="passo" data-min="422" data-rec="Check-in por geolocalização · Alertas de não conformidade" data-t="31.033" aria-pressed="true"><span class="qd">7h02</span> <span class="tt">Entrada<span class="sr">.</span></span> <span class="ds">O ponto é confirmado pela localização do médico.</span><span class="rc"> Na plataforma: Check-in por geolocalização · Alertas de não conformidade.</span></button></li>
+   <li><button type="button" class="passo" data-min="1145" data-rec="Check-out · Fechamento de produção" data-t="43.083" aria-pressed="false"><span class="qd">19h05</span> <span class="tt">Saída<span class="sr">.</span></span> <span class="ds">As horas do plantão entram no fechamento.</span><span class="rc"> Na plataforma: Check-out · Fechamento de produção.</span></button></li>
+   <li><button type="button" class="passo" data-min="540" data-rec="Remessa CNAB · Recibos no app · Antecipação de plantões" data-t="57.000" aria-pressed="false"><span class="qd">9h, dia seguinte</span> <span class="tt">Pagamento<span class="sr">.</span></span> <span class="ds">O recibo chega no app, e o médico pode receber o plantão antes.</span><span class="rc"> Na plataforma: Remessa CNAB · Recibos no app · Antecipação de plantões.</span></button></li>
   </ol>
  </div>
 </section>
@@ -194,6 +206,40 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:0 var(--m) 34
  <div class="dois">
   <div class="v" style="--i:1"><h3>Coordenação</h3><ul><li>Encontra quem cobre a falta.</li><li>Fecha as horas do mês no sistema.</li><li>Vê alertas do que saiu da regra.</li><li>Pode oferecer pagamento à vista ao médico, sem custo para a empresa.</li></ul></div>
   <div class="v" style="--i:3"><h3>Médico</h3><ul><li>Pega e troca plantão pelo app.</li><li>Bate o ponto no hospital, pela localização.</li><li>Vê o recibo no celular.</li><li>Pode receber o plantão antes.</li></ul></div>
+ </div>
+</section>
+
+<section class="plat" id="plataforma">
+ <h2 class="v">A plataforma inteira</h2>
+ <p class="sub v" style="--i:1">Do cadastro do médico ao pagamento do plantão.</p>
+ <div class="grupo">
+  <h3 class="v" style="--i:2">Equipe</h3>
+  <dl>
+   <div class="v" style="--i:3"><dt>Cadastro de profissionais</dt><dd>O cadastro completo de cada profissional.</dd></div>
+   <div class="v" style="--i:4"><dt>Gestão de contratos</dt><dd>Contratos de hospitais, unidades e médicos num só lugar.</dd></div>
+   <div class="v" style="--i:5"><dt>Drive online</dt><dd>Os documentos de todos guardados na nuvem.</dd></div>
+   <div class="v" style="--i:6"><dt>Chat da equipe</dt><dd>Um canal restrito e seguro para as mensagens.</dd></div>
+   <div class="v" style="--i:7"><dt>Gestão de vagas</dt><dd>Abrir novas vagas e acompanhar cada uma.</dd></div>
+   <div class="v" style="--i:8"><dt>Pesquisa por radar</dt><dd>Encontrar profissionais por especialidade e localização.</dd></div>
+  </dl>
+ </div>
+ <div class="grupo">
+  <h3 class="v" style="--i:2">Escala</h3>
+  <dl>
+   <div class="v" style="--i:3"><dt>Sistema de escala</dt><dd>Escala com app para iPhone e Android, onde o médico anuncia, pega e troca plantões.</dd></div>
+   <div class="v" style="--i:4"><dt>Check-in e check-out</dt><dd>Entrada e saída registradas no local de trabalho, pela geolocalização.</dd></div>
+   <div class="v" style="--i:5"><dt>Alertas de não conformidade</dt><dd>Um painel que avisa o que saiu da regra.</dd></div>
+  </dl>
+ </div>
+ <div class="grupo">
+  <h3 class="v" style="--i:2">Pagamento</h3>
+  <dl>
+   <div class="v" style="--i:3"><dt>Fechamento de produção</dt><dd>O cálculo das horas e dos plantões realizados.</dd></div>
+   <div class="v" style="--i:4"><dt>Remessa CNAB</dt><dd>O arquivo de pagamento pronto para o banco.</dd></div>
+   <div class="v" style="--i:5"><dt>Recibos no app</dt><dd>Cada pagamento com o recibo no celular do médico.</dd></div>
+   <div class="v" style="--i:6"><dt>Antecipação de plantões</dt><dd>O médico antecipa o pagamento do plantão pelo app.</dd></div>
+   <div class="v" style="--i:7"><dt>Pagamento à vista</dt><dd>O hospital oferece pagamento à vista ao médico. A taxa é do profissional, sem custo para a empresa.</dd></div>
+  </dl>
  </div>
 </section>
 
@@ -305,7 +351,7 @@ function trilho(){const tr=document.getElementById("trilho"),ps=[...tr.querySele
  ps.forEach(p=>p.setAttribute("d",d));const C=Math.ceil(ps[0].getTotalLength())+2;for(const p of ps){p.style.strokeDasharray=C;if(!tr.dataset.on&&!calmo.matches)p.style.strokeDashoffset=C}}
 new IntersectionObserver((l,q)=>l.forEach(e=>{if(e.isIntersecting){e.target.dataset.on=1;e.target.querySelectorAll("path").forEach(p=>p.style.strokeDashoffset=0);q.disconnect()}}),{threshold:.35}).observe(document.getElementById("trilho"));
 const passos=[...document.querySelectorAll(".passo")],painel=document.querySelector(".painel");
-function mostra(p,anima){painel.querySelector(".pq").textContent=p.querySelector(".qd").textContent;painel.querySelector(".pt").textContent=p.querySelector(".tt").textContent.replace(/\.$/,"");painel.querySelector(".pd").textContent=p.querySelector(".ds").textContent;
+function mostra(p,anima){painel.querySelector(".pq").textContent=p.querySelector(".qd").textContent;painel.querySelector(".pt").textContent=p.querySelector(".tt").textContent.replace(/\.$/,"");painel.querySelector(".pd").textContent=p.querySelector(".ds").textContent;painel.querySelector(".pr").textContent=p.dataset.rec;
  if(anima&&!calmo.matches){painel.classList.remove("troca");void painel.offsetWidth;painel.classList.add("troca")}}
 passos.forEach(p=>p.addEventListener("click",()=>{passos.forEach(q=>q.setAttribute("aria-pressed",String(q===p)));etapa=+p.dataset.min;mostra(p,true);regua();suja(R.find(q=>q.el.id==="ponto"))}));
 {const p=passos.find(q=>q.getAttribute("aria-pressed")==="true");etapa=+p.dataset.min;mostra(p,false)}
@@ -313,14 +359,17 @@ passos.forEach(p=>p.addEventListener("click",()=>{passos.forEach(q=>q.setAttribu
 function regua(){const g=document.getElementById("regua"),eixo=g.querySelector(".eixo"),bl=g.querySelector(".bloco"),dias=[...g.querySelectorAll(".dias span")],vert=innerWidth<=760,W=vert?g.clientHeight:g.clientWidth;
  const pos=t=>t<0?W*.035:W*(vert?.16:.13)+(t-12)/48*W*(vert?.8:.86); // de 12h da véspera a 12h do dia seguinte
  const A=vert?0:112; // altura do eixo no computador
- if(!vert){eixo.style.top=A+"px";eixo.style.bottom=""}
+ if(!vert){eixo.style.top=A+"px";eixo.style.bottom=""}else{eixo.style.top="";eixo.style.bottom=""}
  eixo.replaceChildren(...[24,48].map(t=>{const i=document.createElement("i");i.style[vert?"top":"left"]=pos(t)+"px";return i}),...[W*(vert?.1:.085)].map(x=>{const i=document.createElement("i");i.className="q";i.style[vert?"top":"left"]=x+"px";return i}));
  const a=pos(31),b=pos(43);if(vert){bl.style.top=a+"px";bl.style.height=(b-a)+"px";bl.style.left="";bl.style.width=""}else{bl.style.left=a+"px";bl.style.width=(b-a)+"px";bl.style.top=(A-15)+"px";bl.style.height=""}
  [[-14,-14],[12,24],[24,48],[48,60]].forEach(([x0,x1],i)=>{const sp=dias[i];if(vert){sp.style.top=(i?pos(x0)+6:0)+"px"}else{sp.style.left=(i?pos(x0)+8:0)+"px";sp.style.top=(A+104)+"px"}});
- passos.forEach((p,i)=>{const x=pos(+p.dataset.t);if(vert){p.classList.remove("cima","baixo","dir");p.style.top=(x-14)+"px";p.style.left="";return}
+ passos.forEach((p,i)=>{const x=pos(+p.dataset.t);if(vert){p.classList.remove("cima","baixo","dir");p.style.top=p.style.left=p.style.right="";p.parentNode.style.marginTop=[0,56,56,96,56][i]+"px";return}
   const cima=i%2===0,dir=x+200>W;p.classList.toggle("cima",cima);p.classList.toggle("baixo",!cima);p.classList.toggle("dir",dir);
   p.style.left=dir?"auto":(x-10)+"px";p.style.right=dir?(W-x-10)+"px":"auto";p.style.top="";
-  const h=p.offsetHeight;if(cima){p.style.top=(A-22-h)+"px";p.style.setProperty("--h",(22-6)+"px")}else{p.style.top=(A+22)+"px";p.style.setProperty("--h",(22-6)+"px")}})}
+  const h=p.offsetHeight;if(cima){p.style.top=(A-22-h)+"px";p.style.setProperty("--h",(22-6)+"px")}else{p.style.top=(A+22)+"px";p.style.setProperty("--h",(22-6)+"px")}});
+ if(vert){const y=i=>passos[i].offsetTop+17,mid=(a,b)=>(y(a)+y(b))/2;
+  eixo.replaceChildren(...[mid(1,2),mid(3,4)].map(v=>{const e=document.createElement("i");e.style.top=v+"px";return e}),Object.assign(document.createElement("i"),{className:"q",style:`top:${mid(0,1)}px`}));
+  bl.style.top=y(2)+"px";bl.style.height=(y(3)-y(2))+"px";[y(0)-10,mid(0,1)+8,mid(1,2)+8,mid(3,4)+8].forEach((v,i)=>dias[i].style.top=v+"px")}}
 document.getElementById("falar").onclick=()=>{document.getElementById("aviso").textContent="O canal de contato entra aqui no final."};
 const refaz=()=>{regua();trilho();mede()};let lw=innerWidth,lh=innerHeight;
 addEventListener("resize",()=>{if(innerWidth===lw&&Math.abs(innerHeight-lh)<160&&matchMedia("(pointer:coarse)").matches)return;lw=innerWidth;lh=innerHeight;refaz()}); // a barra do navegador do celular abre e fecha sem refazer tudo
