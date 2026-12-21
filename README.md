@@ -6,6 +6,7 @@ Site estático, sem build. Abra `index.html` ou publique a pasta como está (Git
 - `relogio.js`: relógio 3D (WebGL2)
 - `fundo.js`: fundo de cetim (WebGL2)
 - `relogio.webp`: imagem do relógio para quem não tem WebGL
+- `dm-sans.woff2` (com `dm-sans.woff` de reserva): a fonte
 - `404.html`, `favicon.svg`, `apple-touch-icon.png`, `og.jpg`
 
 ## Antes de divulgar
@@ -15,3 +16,7 @@ Site estático, sem build. Abra `index.html` ou publique a pasta como está (Git
 - [ ] Domínio: em Settings → Pages → Custom domain.
 - [ ] Remover `<meta name="robots" content="noindex">` do `index.html` para o Google indexar.
 - [ ] Trocar `og:image` por endereço completo (`https://seu-dominio/og.jpg`) para a imagem aparecer ao compartilhar.
+
+## Desempenho
+
+O fundo ajusta a própria qualidade pelo ritmo de quadros medido durante a rolagem, comparado ao ritmo da tela do aparelho. Não depende do modelo do aparelho nem do modo de economia: um celular forte em modo de economia é tratado pelo que entrega de fato. Durante a rolagem, o fundo é desenhado em resolução menor e volta ao normal quando a página para. Com movimento reduzido no sistema, o fundo fica parado, mas inteiro, e os textos aparecem só com um esmaecer.

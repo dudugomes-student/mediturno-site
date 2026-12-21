@@ -52,5 +52,5 @@ function desenha(alvo,f){
  const z=f.calmas.slice(0,MAX);gl.uniform1i(u.nz,z.length);if(z.length)gl.uniform4fv(u.Z,z.flatMap(d=>[d.x,d.y,d.r,d.forca]));
  gl.drawArrays(gl.TRIANGLES,0,3);
  const c=alvo._c||(alvo._c=alvo.getContext("2d"));c.drawImage(cv,0,cv.height-h,w,h,0,0,w,h);return true}
-window.Fundo={desenha};
+window.Fundo={desenha,pronto:()=>!(gl&&gl.isContextLost())};
 })();

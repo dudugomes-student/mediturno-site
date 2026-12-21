@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MediTurno: sistema de escalas médicas</title>
 <meta name="description" content="MediTurno, sistema de escalas médicas: escala, troca de plantão, ponto do médico e pagamento.">
@@ -15,7 +16,7 @@
 <meta property="og:image" content="og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-@font-face{font-family:"DM Sans";src:url(dm-sans.woff);font-weight:100 1000;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(dm-sans.woff2) format("woff2"),url(dm-sans.woff) format("woff");font-weight:100 1000;font-display:swap}
 :root{--tinta:#26272a;--texto:#42444a;--preto:#17181a;--laranja:#fd8113;--m:clamp(20px,6.5vw,104px);--sai:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:0px;-webkit-text-size-adjust:100%}
@@ -163,7 +164,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:0 var(--m) 34
  .fim{min-height:150vw}
 }
 @media(max-width:350px){.barra{gap:9px;font-size:14px;padding:0 7px}.barra svg{height:30px}.barra a:first-child{min-width:40px}.barra .tecla{font-size:14px;padding:0 11px}.pil{padding-left:78px}footer{font-size:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .v,.js h1 span,.passo{transition:none}x{opacity:1;translate:none;transition:none;animation:none}.trilho path,.tecla,.barra{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .v{translate:none;transition:opacity .6s ease}.js h1 span{animation:none}.passo{transition:none}.painel.troca p{animation:none}.trilho path,.tecla,.barra{transition:none}}
 </style>
 </head>
 <body>
@@ -171,12 +172,12 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:0 var(--m) 34
 <main id="topo">
 <div class="fundos" id="fundos" aria-hidden="true"></div>
 <section class="abre">
- <div class="rel a4 longe" data-y="-0.3" data-p="0.1" data-r="0.1" data-v="0.1" aria-hidden="true"><img src="relogio.webp" alt="" width="900" height="900"></div>
- <div class="rel a5 longe" data-y="-0.6" data-p="-0.12" data-r="0.1" data-v="0.16" aria-hidden="true"><img src="relogio.webp" alt="" width="900" height="900"></div>
- <div class="rel a6 longe" data-y="-1.18" data-p="-0.1" data-r="-0.05" data-v="0.38" aria-hidden="true"><img src="relogio.webp" alt="" width="900" height="900"></div>
- <div class="rel a2" data-y="0.82" data-p="-0.32" data-r="-0.22" data-v="0.22" data-mudo aria-hidden="true"><img src="relogio.webp" alt="" width="900" height="900"></div>
- <div class="rel a1" data-y="-0.8" data-p="-0.16" data-r="0.1" data-v="0.3" data-pulso aria-label="Relógio MediTurno com a hora de agora. Use as setas para girar."><img src="relogio.webp" alt="" width="900" height="900"></div>
- <div class="rel a3 longe" data-y="-0.35" data-p="-0.3" data-r="0.12" data-v="1.1" aria-hidden="true"><img src="relogio.webp" alt="" width="900" height="900"></div>
+ <div class="rel a4 longe" data-y="-0.3" data-p="0.1" data-r="0.1" data-v="0.1" aria-hidden="true"><img src="relogio.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
+ <div class="rel a5 longe" data-y="-0.6" data-p="-0.12" data-r="0.1" data-v="0.16" aria-hidden="true"><img src="relogio.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
+ <div class="rel a6 longe" data-y="-1.18" data-p="-0.1" data-r="-0.05" data-v="0.38" aria-hidden="true"><img src="relogio.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
+ <div class="rel a2" data-y="0.82" data-p="-0.32" data-r="-0.22" data-v="0.22" data-mudo aria-hidden="true"><img src="relogio.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
+ <div class="rel a1" data-y="-0.8" data-p="-0.16" data-r="0.1" data-v="0.3" data-pulso aria-label="Relógio MediTurno com a hora de agora. Use as setas para girar."><img src="relogio.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
+ <div class="rel a3 longe" data-y="-0.35" data-p="-0.3" data-r="0.12" data-v="1.1" aria-hidden="true"><img src="relogio.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
  <h1><span aria-label="MediTurno" role="text">MediTu<b>r</b>no</span></h1>
  <p class="v" style="--i:3">Sistema de escalas médicas</p>
  <a class="tecla v" style="--i:5" href="#faz">Como funciona</a>
@@ -188,7 +189,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:0 var(--m) 34
   <p class="dica v" style="--i:1">Toque num momento da escala e o relógio mostra a hora.</p>
   <div class="painel v" style="--i:2" aria-hidden="true"><p class="pq"></p><p class="pt"></p><p class="pd"></p><p class="pr"></p></div>
  </div>
- <div class="rel b1" id="ponto" data-y="-.42" data-p=".12" data-r="-.04" data-v=".1" aria-label="Relógio MediTurno. Mostra a hora do momento escolhido na escala. Use as setas para girar."><img src="relogio.webp" alt="" width="900" height="900"></div>
+ <div class="rel b1" id="ponto" data-y="-.42" data-p=".12" data-r="-.04" data-v=".1" aria-label="Relógio MediTurno. Mostra a hora do momento escolhido na escala. Use as setas para girar."><img src="relogio.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
  <div class="regua v" style="--i:3" id="regua">
   <div class="eixo" aria-hidden="true"></div><div class="bloco" aria-hidden="true"><span>Plantão das 7h às 19h</span></div><div class="dias" aria-hidden="true"><span>Dias antes</span><span>Véspera</span><span>Dia do plantão</span><span>Dia seguinte</span></div>
   <ol class="marcos">
@@ -202,7 +203,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:0 var(--m) 34
 </section>
 
 <section class="quem" id="quem">
- <h2 class="v"><span>Para quem escala</span><span>e para quem é escalado</span></h2>
+ <h2 class="v"><span>Para quem escala</span> <span>e para quem é escalado</span></h2>
  <div class="dois">
   <div class="v" style="--i:1"><h3>Coordenação</h3><ul><li>Encontra quem cobre a falta.</li><li>Fecha as horas do mês no sistema.</li><li>Vê alertas do que saiu da regra.</li><li>Pode oferecer pagamento à vista ao médico, sem custo para a empresa.</li></ul></div>
   <div class="v" style="--i:3"><h3>Médico</h3><ul><li>Pega e troca plantão pelo app.</li><li>Bate o ponto no hospital, pela localização.</li><li>Vê o recibo no celular.</li><li>Pode receber o plantão antes.</li></ul></div>
@@ -281,8 +282,17 @@ const R=[...document.querySelectorAll(".rel")].map((el,i)=>{const c=document.cre
 /* fundo: faixas da página, só as visíveis são desenhadas */
 const caixa=document.getElementById("fundos"),pagina=document.getElementById("topo");let fc=null,calmas=[],luzSuja=true;
 const lugar=e=>{let x=0,y=0,q=e;while(q){x+=q.offsetLeft;y+=q.offsetTop;q=q.offsetParent}return{x,y,w:e.offsetWidth,h:e.offsetHeight}};
-function montaFundo(){const W=innerWidth,mob=W<=760,k=Math.min(devicePixelRatio||1,mob?1:.75);
- if(!fc){fc=document.createElement("canvas");caixa.append(fc)}const w=Math.round(W*k),h=Math.ceil(Math.max(innerHeight,caixa.clientHeight)*k);if(fc.width!==w||fc.height!==h){fc.width=w;fc.height=h}fc.k=k;
+/* qualidade pelo desempenho medido, não pelo aparelho nem pela configuração do sistema:
+   o site mede o próprio ritmo de quadros na rolagem, comparado ao ritmo da tela, e só então alivia o fundo */
+const NIVEL=[{res:1,fps:24},{res:.7,fps:18},{res:.5,fps:12}];let nivel=0,rolando=false,fimRola=0,amostras=[],ritmo=99,calmoAte=0,subidas=0,bomDesde=0;
+function tamanhoFundo(){if(!fc)return;const W=innerWidth,mob=W<=760,k=Math.max(.25,Math.min(devicePixelRatio||1,mob?1:.75)*NIVEL[nivel].res*(rolando?.6:1));
+ fc.alvo={w:Math.round(W*k),h:Math.ceil(Math.max(innerHeight,caixa.clientHeight)*k),k};luzSuja=true;acorda()} // o tamanho muda só na hora de desenhar, sem piscar
+function mede_ritmo(t,dt){if(!rolando||dt>120)return;ritmo=Math.min(ritmo,Math.max(6,dt));amostras.push(dt);if(amostras.length<45)return;
+ const m=[...amostras].sort((a,b)=>a-b)[22];amostras=[];
+ if(m>Math.max(ritmo*1.5,20)&&nivel<2&&t>calmoAte){nivel++;calmoAte=t+3000;bomDesde=0;tamanhoFundo();reinicia()}
+ else if(m<ritmo*1.15){if(!bomDesde)bomDesde=t;if(nivel>0&&subidas<2&&t-bomDesde>15000){nivel--;subidas++;bomDesde=0;calmoAte=t+3000;tamanhoFundo();reinicia()}}else bomDesde=0}
+function montaFundo(){
+ if(!fc){fc=document.createElement("canvas");caixa.append(fc)}tamanhoFundo();const W=innerWidth,mob=W<=760;
  const h1=lugar(document.querySelector("h1")),b=lugar(document.getElementById("ponto")),q=lugar(document.getElementById("quem")),f=lugar(document.querySelector(".fim .cerco"));
   /* zona calma: o pano alisa atrás do texto inteiro, medido linha a linha */
  const linhas=e=>{if(e.matches(".tecla")){const c=lugar(e);return[[c.x,c.y,c.x+c.w,c.y+c.h+8]]}const r=document.createRange(),tr=e.getBoundingClientRect(),l=lugar(e);r.selectNodeContents(e);return[...r.getClientRects()].map(c=>[c.left-tr.left+l.x,c.top-tr.top+l.y,c.right-tr.left+l.x,c.bottom-tr.top+l.y])};
@@ -293,7 +303,7 @@ function montaFundo(){const W=innerWidth,mob=W<=760,k=Math.min(devicePixelRatio|
   {x:fx,y:fy,r:cabe(fx,fy,".cerco h2,.cerco .tecla")+(mob?10:22),forca:1}];
  if(!mob){const r=Math.min(q.h/2-6,W*.175)*.5;calmas.push({x:0,y:q.y+q.h/2,r,forca:.4},{x:W,y:q.y+q.h/2,r,forca:.4})}
  luzSuja=true}
-function pintaFundo(t){if(!fc)return;const rm=calmo.matches; // uma tela fixa, desenhada na posição da rolagem: sem emendas e sem trecho vazio
+function pintaFundo(t){if(!fc)return;const A=fc.alvo;if(A&&Fundo.pronto()){if(fc.width!==A.w||fc.height!==A.h){fc.width=A.w;fc.height=A.h}fc.k=A.k} /* com o 3D caído, a última imagem fica na tela */const rm=calmo.matches; // uma tela fixa, desenhada na posição da rolagem: sem emendas e sem trecho vazio
  const r=Fundo.desenha(fc,{y0:scrollY,dpr:fc.k,pagina:pagina.offsetHeight,largura:innerWidth,tela:innerHeight,calmas,tempo:rm?40:40+t/1000});
  if(r===false){caixa.style.display="none";fc=null}}
 const acorda=()=>{if(!pedido&&!document.hidden)pedido=requestAnimationFrame(quadro)};
@@ -303,7 +313,7 @@ const mede=()=>{for(const o of R){const b=parseFloat(getComputedStyle(o.el).getP
 const io=new IntersectionObserver(l=>l.forEach(e=>{const o=R.find(q=>q.el===e.target);o.vis=e.isIntersecting;if(o.vis&&!o.ini)o.ini=performance.now()+(o.abre?o.i*140:0);suja(o)}),{rootMargin:"10%"});R.forEach(o=>io.observe(o.el));
 const iv=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");iv.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});
 document.querySelectorAll(".v").forEach(e=>iv.observe(e));
-function quadro(t,tudo){pedido=0;const dt=limita(t-antes,1,50)/16.7;antes=t;const S=scrollY,H=innerHeight,rm=calmo.matches;let segue=false;
+function quadro(t,tudo){pedido=0;mede_ritmo(t,t-antes);const dt=limita(t-antes,1,50)/16.7;antes=t;const S=scrollY,H=innerHeight,rm=calmo.matches;let segue=false;
  if(luzSuja||tudo){luzSuja=false;pintaFundo(t)}
  for(const o of R){if(!o.vis&&!tudo)continue;
   const ent=rm||tudo?1:limita((t-o.ini)/1700,0,1),fase=t%CICLO,pulsa=o.pulso&&!rm&&fase<PULSO;
@@ -323,10 +333,11 @@ function quadro(t,tudo){pedido=0;const dt=limita(t-antes,1,50)/16.7;antes=t;cons
   if(move){o.sujo=true;segue=true}}
  if(segue)acorda()}
 const barra=document.querySelector(".barra");let ultimo=scrollY;
-addEventListener("scroll",()=>{const y=scrollY;if(Math.abs(y-ultimo)>6){barra.classList.toggle("sai",y>ultimo&&y>140);ultimo=y}suja()},{passive:true});
+addEventListener("scroll",()=>{const y=scrollY;if(!rolando){rolando=true;tamanhoFundo()}clearTimeout(fimRola);fimRola=setTimeout(()=>{rolando=false;tamanhoFundo();acorda()},180);if(Math.abs(y-ultimo)>6){barra.classList.toggle("sai",y>ultimo&&y>140);ultimo=y}suja()},{passive:true});
 addEventListener("relogio:voltou",()=>suja());
 document.addEventListener("visibilitychange",()=>suja());calmo.addEventListener("change",()=>suja());
-setInterval(()=>{if(!calmo.matches&&!document.hidden){luzSuja=true;acorda()}},1000/24); // o pano anda devagar, 24 quadros por segundo bastam
+let pano=0;function reinicia(){clearInterval(pano);pano=setInterval(()=>{if(!calmo.matches&&!document.hidden){luzSuja=true;acorda()}},1000/NIVEL[nivel].fps)}reinicia(); // o pano anda devagar: 24, 18 ou 12 quadros por segundo
+window.__qual=()=>({nivel,ritmo,k:fc&&fc.k});
 setInterval(()=>{R.forEach(o=>o.sujo=true);acorda()},5000); // ponteiro de minuto
 setInterval(()=>{if(!calmo.matches&&performance.now()%CICLO<PULSO)acorda()},300);
 window.__quadro=()=>{mede();quadro(performance.now(),true)};
