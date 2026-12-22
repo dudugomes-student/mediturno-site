@@ -34,11 +34,16 @@ void main(){
  vec3 quente=mix(vec3(.965,.655,.400),vec3(1.,.925,.845),smoothstep(.12,.85,luz)),fria=mix(vec3(.640,.700,.805),vec3(.925,.948,.988),smoothstep(.12,.85,luz));
  c=mix(c,quente,q1*.74);c=mix(c,fria,f1*.62);
  /* sombra de cada relógio no pano: a luz vem de cima à esquerda; quanto mais alto o relógio, mais longe, maior e mais macia a sombra */
- float sb=0.;for(int i=0;i<ns;i++){vec4 S=SB[i];vec2 o=S.z*S.w*vec2(.15,.24);float mac=.22+.5*min(S.w,1.3);
-  float d=length((p-S.xy-o)/vec2(S.z*(1.+.12*S.w),S.z*(.9+.12*S.w)));
-  sb=max(sb,mix(.55,.30,clamp(S.w,0.,1.2)/1.2)*(1.-smoothstep(1.-mac,1.+mac,d)));}
+ float sb=0.,sn=0.;for(int i=0;i<ns;i++){vec4 S=SB[i];float al=min(S.w,1.3);
+  /* núcleo: perto do relógio, mais escuro e mais definido; halo: largo e macio, empurrado pela luz */
+  vec2 o=S.z*vec2(.10+.16*al,.16+.26*al);
+  float d=length((p-S.xy-o)/vec2(S.z*(1.+.08*al),S.z*(.92+.08*al)));
+  float nuc=1.-smoothstep(.62-.12*al,1.02+.10*al,d);
+  vec2 o2=o*1.55;float d2=length((p-S.xy-o2)/vec2(S.z*(1.25+.35*al),S.z*(1.15+.35*al)));
+  float hal=1.-smoothstep(.2,1.25,d2);
+  sb=max(sb,mix(.78,.52,al/1.3)*nuc);sn=max(sn,mix(.42,.30,al/1.3)*hal);}
  c=mix(c,vec3(.982,.982,.988),calmo*.72);
- c=mix(c,c*vec3(.60,.63,.71),sb);
+ c=mix(c,c*vec3(.70,.72,.80),sn);c=mix(c,c*vec3(.50,.53,.62),sb);
  c+=(h2(gl_FragCoord.xy)-.5)/150.;O=vec4(clamp(c,0.,1.),1.);}`;
 let gl,cv,u={},ok=false,nulo=false;
 function inicia(){
