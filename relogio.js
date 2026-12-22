@@ -62,6 +62,7 @@ function pino(m){torno(m,[[.05,.028,1,0],[.05,.066,1,0]],4,48);arco(m,.042,.066,
   torno(m,[[.022,.074,1,0],[.022,.079,1,0]],4,32);torno(m,[[.022,.079,.5,.86],[.012,.084,.3,.95],[0,.086,0,1]],4,32)}
 function pMin(){const m=malha();torno(m,[[.056,.022,1,0],[.056,.034,1,0]],5,48);torno(m,[[.056,.034,0,1],[0,.034,0,1]],5,48);ponteiro(m,.0,.80,.036,.033,.0125,.022,.016,5);return m}
 function pHora(){const m=malha();ponteiro(m,.0,.575,.036,.034,.0145,.042,.018,4);pino(m);return m}
+function pSeg(){const m=malha();ponteiro(m,.19,.79,.0125,.0095,.005,.076,.006,5);torno(m,[[.03,.082,0,1],[0,.082,0,1]],5,32);for(let i=7;i<m.v.length;i+=FL)m.v[i]=-9;return m}
 function vidro(){const m=malha(),p=[];for(let i=0;i<=14;i++){const r=.95*(1-i/14),k=.05;p.push([r,.084+.022*(1-(r/.95)**2),r*k/.95,1])}
   for(const q of p){const l=Math.hypot(q[2],q[3]);q[2]/=l;q[3]/=l}torno(m,p,8,120);return m}
 
@@ -74,7 +75,7 @@ L=q;NL=m;vec3 w=R*q;N=R*m;V=vec3(0,0,5.6)-w;M=int(k.x+.5);T=k.y;
 float d=5.6-w.z;gl_Position=vec4(w.xy*esc*5.6,(d-4.)/4.*d*1.-.0*d,d);gl_Position.z=((d-5.6)/1.6)*d;}`;
 const FS=`#version 300 es
 precision highp float;in vec3 L,N,V,NL;flat in int M;in float T;out vec4 O;
-uniform mat3 R;uniform float aH,aM,pulso;uniform vec3 eg[5],el[8];
+uniform mat3 R;uniform float aH,aM,aS,pulso;uniform vec3 eg[5],el[8];
 const vec3 KEY=normalize(vec3(-.42,.72,.86));
 float h1(float x){return fract(sin(x*127.1)*43758.5);}
 float ruido(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h1(i),h1(i+1.),f);}
@@ -96,14 +97,20 @@ void main(){vec3 n=normalize(N),v=normalize(V);float rr=length(L.xy),an=atan(L.y
  vec3 alb=vec3(.8),f0=vec3(.04);float rg=.4,ao=1.,metal=0.;vec3 emi=vec3(0);
  if(M==8){if(!gl_FrontFacing)discard;vec3 r=reflect(-v,n);float c=clamp(dot(n,v),0.,1.),f=.05+.95*pow(1.-c,5.);
   vec3 e=estudio(r,.02);float borda=smoothstep(.90,.948,rr);
-  float al=clamp(f*2.1*max(max(e.r,e.g),e.b)+borda*.10,0.,.85);vec3 k=mapa(e*1.1);O=vec4(k*al,al);return;}
- if(M==0){metal=1.;rg=.26;f0=vec3(.118,.12,.129);float b=ruido(L.z*340.+ruido(an*9.)*1.2)-.5+.6*(ruido(L.z*130.+an*1.5)-.5);
+  float al=clamp(f*2.1*max(max(e.r,e.g),e.b)+borda*.10,0.,.85);vec3 k=mapa(e*1.1);
+  /* reflexo de janela: duas faixas de luz que correm no vidro quando o relógio gira */
+  float q=fract(dot(L.xy,vec2(.44,.28))+r.x*.55+.5),jan=smoothstep(.30,.33,q)*(1.-smoothstep(.44,.47,q))+.7*smoothstep(.495,.505,q)*(1.-smoothstep(.525,.535,q));
+  float dentro=1.-smoothstep(.88,.93,rr);jan=min(jan,1.);
+  /* o mostrador é branco: o vidro escurece de leve e a faixa de luz fica limpa */
+  float tom=(.055+.03*(1.-smoothstep(-.8,.6,L.y)))*(1.-jan)*dentro,bri=.16*jan*dentro;
+  float at=al+(tom+bri)*(1.-al);O=vec4(k*al+(vec3(.22,.25,.34)*tom+vec3(bri))*(1.-al),at);return;}
+ if(M==0){metal=1.;rg=.26;f0=vec3(.165,.168,.182);float b=ruido(L.z*340.+ruido(an*9.)*1.2)-.5+.6*(ruido(L.z*130.+an*1.5)-.5);
   n=normalize(n+R*vec3(0,0,1)*b*.16);f0*=1.+b*.22;}
- else if(M==1){metal=1.;rg=.07;f0=vec3(.255,.259,.275);}
+ else if(M==1){metal=1.;rg=.07;f0=vec3(.44,.445,.465);}
  else if(M==2){metal=1.;rg=.34;f0=vec3(.07,.071,.076);ao=mix(.55,1.,smoothstep(0.,.06,L.z));}
  else if(M==4){metal=1.;rg=.24;f0=vec3(.80,.43,.115);}
  else if(M==5){metal=1.;rg=.30;f0=vec3(.085,.087,.094);}
- else if(M==6){alb=vec3(1.0,.172,.0);f0=vec3(.022);rg=.22;float x=fract(pulso);float o=exp(-pow((T-x*1.25)*13.,2.));emi=pulso<0.?vec3(0):vec3(1.,.42,.10)*o*.55;}
+ else if(M==6){alb=vec3(1.0,.172,.0);f0=vec3(.022);rg=.22;float x=fract(pulso);float o=exp(-pow((T-x*1.25)*13.,2.));emi=pulso<0.?vec3(0):vec3(1.,.42,.10)*o*1.25;}
  else if(M==7){metal=1.;rg=.30;f0=vec3(.17,.173,.186);float b=ruido(rr*420.)-.5;n=normalize(n+R*vec3(L.xy/max(rr,.01),0)*b*.12);
   f0*=1.-.5*sb(abs(rr-.80),.004,.003);}
  vec3 c;
@@ -113,6 +120,7 @@ void main(){vec3 n=normalize(N),v=normalize(V);float rr=length(L.xy),an=atan(L.y
   vec2 q=p-o*.034;float tm=clamp(dot(q,dm)/.8,0.,1.);s=max(s,.42*sb(seg(q,vec2(0),dm*.8),mix(.036,.0125,tm),.020));
   q=p-o*.056;float th=clamp(dot(q,dh)/.575,0.,1.);s=max(s,.38*sb(seg(q,vec2(0),dh*.575),mix(.036,.0145,th),.030));
   s=max(s,.45*sb(length(p-o*.05),.05,.035));
+  vec2 ds=vec2(sin(aS),cos(aS));q=p-o*.082;s=max(s,.24*sb(seg(q,-ds*.19,ds*.79),.008,.022));
   q=p-o*.010;float e=1e3;for(int i=1;i<5;i++)e=min(e,seg(q,eg[i-1].xy,eg[i].xy));for(int i=1;i<8;i++)e=min(e,seg(q,el[i-1].xy,el[i].xy));
   s=max(s,.36*sb(e,.0155,.013));
   float a=atan(q.x,q.y),st=6.2831853/12.,id=floor(a/st+.5),ca=id*st;vec2 dk=vec2(sin(ca),cos(ca));bool ou=mod(id,3.)==0.;
@@ -143,9 +151,9 @@ function inicia(){
   for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);
     if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(o));return false}gl.attachShader(pr,o)}
   gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(pr));return false}gl.useProgram(pr);
-  for(const n of["R","gz","esc","aH","aM","pulso","eg","el"])u[n]=gl.getUniformLocation(pr,n);
+  for(const n of["R","gz","esc","aH","aM","aS","pulso","eg","el"])u[n]=gl.getUniformLocation(pr,n);
   gl.uniform3fv(u.eg,ECG_G.flat());gl.uniform3fv(u.el,ECG_L.flat());
-  for(const[n,m]of Object.entries({corpo:corpo(),min:pMin(),hora:pHora(),vidro:vidro()})){const a=gl.createVertexArray();gl.bindVertexArray(a);
+  for(const[n,m]of Object.entries({corpo:corpo(),min:pMin(),hora:pHora(),seg:pSeg(),vidro:vidro()})){const a=gl.createVertexArray();gl.bindVertexArray(a);
     gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(m.v),gl.STATIC_DRAW);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(m.i),gl.STATIC_DRAW);
     [[0,3,0],[1,3,12],[2,2,24]].forEach(([l,s,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,32,o)});partes[n]=[a,m.i.length]}
@@ -160,9 +168,9 @@ function desenha(cv,e){
   if(!ok&&!inicia())return false;
   const s=Math.min(LADO,cv.width);gl.viewport(0,0,s,s);gl.scissor(0,0,s,s);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const aM=e.minuto/60*TAU,aH=(e.hora%12)/12*TAU;
-  gl.uniformMatrix3fv(u.R,false,matriz(e.yaw,e.pitch,e.roll||0));gl.uniform1f(u.esc,1/1.13);gl.uniform1f(u.aH,aH);gl.uniform1f(u.aM,aM);gl.uniform1f(u.pulso,e.pulso==null?-1:e.pulso);
+  gl.uniformMatrix3fv(u.R,false,matriz(e.yaw,e.pitch,e.roll||0));gl.uniform1f(u.esc,1/1.13);gl.uniform1f(u.aH,aH);gl.uniform1f(u.aM,aM);const aS=(e.segundo||0)/60*TAU;gl.uniform1f(u.aS,aS);gl.uniform1f(u.pulso,e.pulso==null?-1:e.pulso);
   const D=(n,g)=>{gl.uniform1f(u.gz,g);gl.bindVertexArray(partes[n][0]);gl.drawElements(gl.TRIANGLES,partes[n][1],gl.UNSIGNED_INT,0)};
-  gl.disable(gl.BLEND);gl.depthMask(true);D("corpo",0);D("min",aM);D("hora",aH);gl.enable(gl.BLEND);gl.depthMask(false);D("vidro",0);gl.depthMask(true);
+  gl.disable(gl.BLEND);gl.depthMask(true);D("corpo",0);D("min",aM);D("hora",aH);D("seg",aS);gl.enable(gl.BLEND);gl.depthMask(false);D("vidro",0);gl.depthMask(true);
   const c=cv._c||(cv._c=cv.getContext("2d"));c.clearRect(0,0,cv.width,cv.height);c.drawImage(tela,0,LADO-s,s,s,0,0,cv.width,cv.height);return true}
 window.Relogio={desenha};
 })();

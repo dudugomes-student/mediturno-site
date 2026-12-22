@@ -120,15 +120,22 @@ section{padding-inline:var(--m)}
 .grupo dt{font-size:19px;font-weight:600;letter-spacing:-.01em}
 .grupo dd{margin:4px 0 0;font-size:17px;color:var(--texto);line-height:1.5;max-width:30em}
 .abre-g{all:unset;display:block;cursor:default}.abre-g .qt{display:none}.abre-g:focus-visible{outline:3px solid var(--laranja);outline-offset:4px;border-radius:6px}
+/* relógio que atravessa a plataforma: anda das 7h às 19h com a rolagem */
+.lado{display:none}
+@media(min-width:1000px){.plat{padding-right:calc(var(--m) + 23vw)}.lado{display:block;position:absolute;right:0;top:clamp(70px,8vw,140px);bottom:clamp(60px,6vw,110px);width:23vw;pointer-events:none}
+ .b2{--t:min(46vw,84svh);position:sticky;top:calc(50svh - var(--t)/2);left:auto;margin-left:max(0px,calc(23vw - var(--t)*.5))}}
 /* escala sem caos: material de apoio, um degrau abaixo */
-.caos{padding-block:clamp(50px,5vw,80px) clamp(90px,10vw,150px)}
+.caos{padding-block:clamp(90px,8.5vw,150px) clamp(100px,10vw,170px);color:#f4f4f6;--texto:#b9bbc4;overflow:clip;
+ background:radial-gradient(70vw 460px at 74% 58%,rgb(251 116 16/.13),transparent),radial-gradient(60vw 420px at 10% 0,rgb(120 126 145/.20),transparent),#17181b}
+.caos::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgb(255 255 255/.018) 0 1px,transparent 1px 3px)}.caos>*{position:relative}
 .caos header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
 .caos h2{font-size:clamp(30px,2.7vw,42px);letter-spacing:-.04em;line-height:1.1}
 .caos header p{color:var(--texto);font-size:18px}
 .trilho{position:relative;margin-top:30px;height:440px}
 .trilho svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.trilho path{fill:none;stroke-linejoin:round;stroke-linecap:round;transition:stroke-dashoffset 2.6s cubic-bezier(.45,.05,.3,1)}
-.trilho .sulco{stroke:#fff;stroke-width:11;opacity:.85}.trilho .sombra{stroke:rgb(40 42 52/.30);stroke-width:8;translate:3px 5px;filter:blur(2.5px)}.trilho .cor{stroke:#fb7410;stroke-width:7}.trilho .luz{stroke:#ffc07e;stroke-width:1.6;translate:-1.2px -1.8px;opacity:.95}
+.trilho path{fill:none;stroke-linejoin:round;stroke-linecap:round}.trilho circle{fill:#fff3e4}.trilho .bola2{fill:#ff8a2a;opacity:.35}
+.js .pil li{transition:opacity .7s var(--sai),translate .7s var(--sai)}.js .pil li:not(.acesa){opacity:.16;translate:0 10px}
+.trilho .sulco{stroke:#fb7410;stroke-width:30;opacity:.07}.trilho .sombra{stroke:#fb7410;stroke-width:16;opacity:.16}.trilho .cor{stroke:#ff7d1a;stroke-width:5.5}.trilho .luz{stroke:#ffe2c2;stroke-width:1.8}
 .pil{list-style:none;padding:0;margin:0}.pil li{position:absolute;width:min(290px,23vw)}.pil li.dir{text-align:right}
 .improviso{position:absolute;left:0;font-size:16px;color:var(--texto);max-width:15em}
 .pil h3{font-size:22px;font-weight:600;letter-spacing:-.02em}
@@ -170,7 +177,7 @@ footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
  .fim{min-height:150vw}
 }
 @media(max-width:350px){.barra{gap:9px;font-size:14px;padding:0 7px}.barra svg{height:30px}.barra a:first-child{min-width:40px}.barra .tecla{font-size:14px;padding:0 11px}.pil{padding-left:78px}footer{font-size:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .v{translate:none;transition:opacity .6s ease}.js h1 span{animation:none}.passo{transition:none}.painel.troca p{animation:none}.trilho path,.tecla,.barra{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .v{translate:none;transition:opacity .6s ease}.js h1 span{animation:none}.passo{transition:none}.painel.troca p{animation:none}.js .pil li{translate:none!important}.tecla,.barra{transition:none}}
 </style>
 </head>
 <body>
@@ -182,7 +189,7 @@ footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
  <div class="rel a5 longe" data-y="-0.6" data-p="-0.12" data-r="0.1" data-v="0.16" aria-hidden="true"><img src="relogio.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
  <div class="rel a6 longe" data-y="-1.18" data-p="-0.1" data-r="-0.05" data-v="0.38" aria-hidden="true"><img src="relogio.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
  <div class="rel a2" data-y="0.82" data-p="-0.32" data-r="-0.22" data-v="0.22" data-mudo aria-hidden="true"><img src="relogio.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
- <div class="rel a1" data-y="-0.8" data-p="-0.16" data-r="0.1" data-v="0.3" data-pulso aria-label="Relógio MediTurno com a hora de agora. Use as setas para girar."><img src="relogio.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
+ <div class="rel a1" data-y="-0.8" data-p="-0.16" data-r="0.1" data-v="0.3" aria-label="Relógio MediTurno com a hora de agora. Use as setas para girar."><img src="relogio.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
  <div class="rel a3 longe" data-y="-0.35" data-p="-0.3" data-r="0.12" data-v="1.1" aria-hidden="true"><img src="relogio.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
  <h1><span aria-label="MediTurno" role="text">MediTu<b>r</b>no</span></h1>
  <p class="v" style="--i:3">Sistema de escalas médicas</p>
@@ -217,6 +224,7 @@ footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
 </section>
 
 <section class="plat" id="plataforma">
+ <div class="lado" aria-hidden="true"><div class="rel longe b2" data-y="-1.05" data-p="-.08" data-r=".06" data-v="0" data-giro><img src="relogio.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div></div>
  <h2 class="v">A plataforma inteira</h2>
  <p class="sub v" style="--i:1">Do cadastro do médico ao pagamento do plantão.</p>
  <div class="grupo">
@@ -252,12 +260,12 @@ footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
 
 <section class="caos" id="escala-sem-caos">
  <header><h2 class="v">Escala sem caos</h2><p class="v" style="--i:1">Os três pilares de uma escala previsível</p></header>
- <div class="trilho" id="trilho"><svg aria-hidden="true"><path class="sulco"/><path class="sombra"/><path class="cor"/><path class="luz"/></svg>
+ <div class="trilho" id="trilho"><svg aria-hidden="true"><path class="sulco"/><path class="sombra"/><path class="cor"/><path class="luz"/><circle class="bola2" r="15"/><circle class="bola" r="5.5"/></svg>
  <p class="improviso v" style="--i:3">No improviso, a escala vive de furos.</p>
  <ul class="pil">
-  <li class="v" style="--i:8"><h3>Previsibilidade</h3><p>O time sabe quando trabalha com pelo menos 15 dias de antecedência.</p></li>
-  <li class="v" style="--i:13"><h3>Troca com regra</h3><p>Está claro quem troca, quando troca e com quem.</p></li>
-  <li class="v" style="--i:18"><h3>Reserva</h3><p>Há sempre um médico parceiro para cobrir quem não aparece.</p></li>
+  <li><h3>Previsibilidade</h3><p>O time sabe quando trabalha com pelo menos 15 dias de antecedência.</p></li>
+  <li><h3>Troca com regra</h3><p>Está claro quem troca, quando troca e com quem.</p></li>
+  <li><h3>Reserva</h3><p>Há sempre um médico parceiro para cobrir quem não aparece.</p></li>
  </ul></div>
 </section>
 
@@ -269,16 +277,17 @@ footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
 </section>
 <footer><span>MediTurno</span><a href="https://wa.me/5511937585360?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20MediTurno%20e%20quero%20conhecer%20o%20sistema." target="_blank" rel="noopener">WhatsApp (11) 93758-5360</a></footer>
 </main>
-<script src="fundo.js"></script>
-<script src="relogio.js"></script>
+<script src="fundo.js?v=9b368435"></script>
+<script src="relogio.js?v=8e4787bc"></script>
 <script>
 (()=>{"use strict";
 const doc=document.documentElement,calmo=matchMedia("(prefers-reduced-motion:reduce)");doc.classList.add("js");
 const limita=(x,a,b)=>Math.min(b,Math.max(a,x)),suave=t=>1-Math.pow(1-t,4),VOLTA=Math.PI*2;
-const CICLO=7000,PULSO=1900; // uma batida de luz a cada 7 s, só no relógio da abertura
+const CICLO=5200,PULSO=1300,PASSA=230; // a batida corre de relógio em relógio, da esquerda para a direita, a cada 5,2 s
+const mira={x:0,y:0,ax:0,ay:0};addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){mira.ax=e.clientX/innerWidth*2-1;mira.ay=e.clientY/innerHeight*2-1}},{passive:true});document.documentElement.addEventListener("mouseleave",()=>{mira.ax=mira.ay=0});
 let pedido=0,antes=0,etapa=null;
 const R=[...document.querySelectorAll(".rel")].map((el,i)=>{const c=document.createElement("canvas");c.setAttribute("aria-hidden","true");el.append(c);const d=el.dataset;
- const o={el,c,i,y:+d.y,p:+d.p,r:+d.r,v:+d.v,pulso:"pulso"in d,abre:!!el.closest(".abre"),gy:0,gp:0,wy:0,wp:0,pega:false,vis:false,ini:0,sujo:true};
+ const o={el,c,i,y:+d.y,p:+d.p,r:+d.r,v:+d.v,ordem:0,brilho:0,ult:0,giro:"giro"in d,abre:!!el.closest(".abre"),gy:0,gp:0,wy:0,wp:0,pega:false,vis:false,ini:0,sujo:true};
  if(!el.classList.contains("longe")){let X,Y;if(!("mudo"in d)){el.tabIndex=0;el.setAttribute("role","img")}
   el.addEventListener("mousedown",e=>e.preventDefault());el.addEventListener("pointerdown",e=>{if(e.button)return;o.pega=true;X=e.clientX;Y=e.clientY;el.setPointerCapture(e.pointerId);el.classList.add("pega")});
   el.addEventListener("pointermove",e=>{if(!o.pega)return;const k=3.2/el.clientWidth,a=(e.clientX-X)*k,b=(e.clientY-Y)*k;X=e.clientX;Y=e.clientY;o.gy+=a;o.gp=limita(o.gp+b,-1.2,1.2);o.wy=a;o.wp=b;suja(o)});
@@ -290,10 +299,10 @@ const caixa=document.getElementById("fundos"),pagina=document.getElementById("to
 const lugar=e=>{let x=0,y=0,q=e;while(q){x+=q.offsetLeft;y+=q.offsetTop;q=q.offsetParent}return{x,y,w:e.offsetWidth,h:e.offsetHeight}};
 /* qualidade pelo desempenho medido, não pelo aparelho nem pela configuração do sistema:
    o site mede o próprio ritmo de quadros na rolagem, comparado ao ritmo da tela, e só então alivia o fundo */
-const NIVEL=[{res:1,fps:24},{res:.7,fps:18},{res:.5,fps:12}];let nivel=0,rolando=false,fimRola=0,amostras=[],ritmo=99,calmoAte=0,subidas=0,bomDesde=0;
+const NIVEL=[{res:1,fps:24,rel:30},{res:.7,fps:18,rel:20},{res:.5,fps:12,rel:12}];let continuo=false;let nivel=0,rolando=false,fimRola=0,amostras=[],ritmo=99,calmoAte=0,subidas=0,bomDesde=0;
 function tamanhoFundo(){if(!fc)return;const W=innerWidth,mob=W<=760,k=Math.max(.25,Math.min(devicePixelRatio||1,mob?1:.75)*NIVEL[nivel].res*(rolando?.6:1));
  fc.alvo={w:Math.round(W*k),h:Math.ceil(Math.max(innerHeight,caixa.clientHeight)*k),k};luzSuja=true;acorda()} // o tamanho muda só na hora de desenhar, sem piscar
-function mede_ritmo(t,dt){if(!rolando||dt>120)return;ritmo=Math.min(ritmo,Math.max(6,dt));amostras.push(dt);if(amostras.length<45)return;
+function mede_ritmo(t,dt){if(!(rolando&&dt<=120)&&!(continuo&&dt<=500))return;ritmo=Math.min(ritmo,Math.max(6,dt));amostras.push(dt);if(amostras.length<45)return;
  const m=[...amostras].sort((a,b)=>a-b)[22];amostras=[];
  if(m>Math.max(ritmo*1.5,20)&&nivel<2&&t>calmoAte){nivel++;calmoAte=t+3000;bomDesde=0;tamanhoFundo();reinicia()}
  else if(m<ritmo*1.15){if(!bomDesde)bomDesde=t;if(nivel>0&&subidas<2&&t-bomDesde>15000){nivel--;subidas++;bomDesde=0;calmoAte=t+3000;tamanhoFundo();reinicia()}}else bomDesde=0}
@@ -314,35 +323,40 @@ function pintaFundo(t){if(!fc)return;const A=fc.alvo;if(A&&Fundo.pronto()){if(fc
  const sombras=[],W=innerWidth;for(const o of R){if(!o.w)continue;const b=o.el.getBoundingClientRect();if(!b.width||b.bottom<-b.height||b.top>innerHeight+b.height)continue;
   /* a sombra nasce junto com o relógio: some enquanto ele ainda não apareceu ou está girando de costas na entrada */
   const ent=rm?1:o.ini?Math.min(1,Math.max(0,(t-o.ini)/1700)):0,al=rm||doc.classList.contains("sem3d")?1:ent*ent*(3-2*ent);if(al<.01)continue;
-  sombras.push({x:b.left+b.width/2,y:b.top+scrollY+b.height/2,r:b.width*.44*(.75+.25*al),h:Math.min(1.25,Math.max(.15,b.width/(W*.55))),a:al})}
+  sombras.push({x:b.left+b.width/2,y:b.top+scrollY+b.height/2,r:b.width*.44*(.75+.25*al),h:Math.min(1.25,Math.max(.15,b.width/(W*.55))),a:al,b:o.brilho})}
  const r=Fundo.desenha(fc,{y0:scrollY,dpr:fc.k,pagina:pagina.offsetHeight,largura:innerWidth,tela:innerHeight,calmas,sombras,tempo:rm?40:40+t/1000});
  if(r===false){caixa.classList.add("parado");fc.remove();fc=null}}
 const acorda=()=>{if(!pedido&&!document.hidden)pedido=requestAnimationFrame(quadro)};
 const suja=o=>{o?o.sujo=true:(luzSuja=true,R.forEach(q=>q.sujo=true));acorda()};
 const mede=()=>{for(const o of R){const b=parseFloat(getComputedStyle(o.el).getPropertyValue("--b"))||0,w=o.el.offsetWidth,n=Math.round(limita(w*(b>3?.5:Math.min(devicePixelRatio||1,2)),60,1400));
-  if(o.c.width!==n)o.c.width=o.c.height=n;let t=0,e=o.el;while(e){t+=e.offsetTop;e=e.offsetParent}o.topo=t;o.w=w}montaFundo();suja()};
+  if(o.c.width!==n)o.c.width=o.c.height=n;let t=0,e=o.el;while(e){t+=e.offsetTop;e=e.offsetParent}o.topo=t;o.w=w}R.filter(o=>o.abre&&o.w).sort((a,b)=>a.el.offsetLeft+a.w/2-b.el.offsetLeft-b.w/2).forEach((o,i)=>o.ordem=i);montaFundo();suja()};
 const io=new IntersectionObserver(l=>l.forEach(e=>{const o=R.find(q=>q.el===e.target);o.vis=e.isIntersecting;if(o.vis&&!o.ini)o.ini=performance.now()+(o.abre?o.i*140:0);suja(o)}),{rootMargin:"10%"});R.forEach(o=>io.observe(o.el));
 const iv=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");iv.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});
 document.querySelectorAll(".v").forEach(e=>iv.observe(e));
 function quadro(t,tudo){pedido=0;mede_ritmo(t,t-antes);const dt=limita(t-antes,1,50)/16.7;antes=t;const S=scrollY,H=innerHeight,rm=calmo.matches;let segue=false;
  if(luzSuja||tudo){luzSuja=false;pintaFundo(t)}
+ {const k=1-Math.pow(.95,dt);mira.x+=(mira.ax-mira.x)*k;mira.y+=(mira.ay-mira.y)*k}
  for(const o of R){if(!o.vis&&!tudo)continue;
-  const ent=rm||tudo?1:limita((t-o.ini)/1700,0,1),fase=t%CICLO,pulsa=o.pulso&&!rm&&fase<PULSO;
-  if(!o.sujo&&!pulsa&&!o.apaga&&!tudo)continue;o.sujo=false;o.apaga=pulsa;
-  let move=ent<1||pulsa;
-  const d=o.preso?0:limita((o.topo+o.w/2-S-H/2)/H,-1.4,1.4);
-  if(!rm&&o.abre)o.el.style.transform=`translate3d(0,${(-S*o.v*(innerWidth<=760?.4:1)).toFixed(1)}px,0)`;
+  const ent=rm||tudo?1:limita((t-o.ini)/1700,0,1),fase=(t-o.ordem*PASSA)%CICLO,pulsa=!rm&&ent===1&&fase>=0&&fase<PULSO;
+  if(!rm)segue=true; // vivo enquanto está na tela, no ritmo que o aparelho aguenta
+  if(!o.sujo&&!tudo&&(rm||t-o.ult<1000/NIVEL[nivel].rel-3))continue;o.sujo=false;o.ult=t;
+  const bat=pulsa?Math.sin(fase/PULSO*Math.PI)**2:0,vida=rm?0:ent,s1=Math.sin(t/2900+o.i*1.9),s2=Math.sin(t/3700+o.i*2.7),s3=Math.sin(t/3300+o.i*1.3);o.brilho=bat;
+  let move=ent<1;
+  const giro=o.giro?limita((H*.75-document.getElementById("plataforma").getBoundingClientRect().top)/document.getElementById("plataforma").offsetHeight,0,1):0;
+  const d=o.preso||o.giro?0:limita((o.topo+o.w/2-S-H/2)/H,-1.4,1.4);
+  if(!rm&&o.abre)o.el.style.transform=`translate3d(0,${(-S*o.v*(innerWidth<=760?.4:1)+s3*vida*Math.min(9,o.w*.022)).toFixed(2)}px,0) scale(${(1+bat*.014).toFixed(4)})`;
   if(!o.pega){o.gy+=o.wy*dt;o.gp+=o.wp*dt;const f=Math.pow(.93,dt);o.wy*=f;o.wp*=f;
    const alvo=Math.round(o.gy/VOLTA)*VOLTA,m=rm?1:1-Math.pow(.965,dt);if(Math.abs(o.wy)<.02)o.gy+=(alvo-o.gy)*m;o.gp-=o.gp*m;
    if(Math.abs(o.gy-alvo)+Math.abs(o.gp)+Math.abs(o.wy)+Math.abs(o.wp)>.0015)move=true;else{o.gy=o.gp=o.wy=o.wp=0}}
   const D=new Date(),ag=D.getHours()*60+D.getMinutes()+D.getSeconds()/60;let mm=ag;
   if(o.el.id==="ponto"){const alvo=etapa==null?ag:etapa;if(o.mostra==null)o.mostra=alvo;let dd=((alvo-o.mostra)%720+720)%720;if(dd>360)dd-=720;
    if(Math.abs(dd)>.05&&!rm){o.mostra+=dd*(1-Math.pow(.9,dt));move=true}else o.mostra=alvo;mm=o.mostra}
-  const m=((mm%60)+60)%60,h=mm/60;
-  const r=Relogio.desenha(o.c,{yaw:(o.preso?-.2:o.y)+(rm?0:d*.55-(1-suave(ent))*2.2)+o.gy,pitch:o.p+(rm?0:d*.18)+o.gp,roll:o.r,hora:h,minuto:m,pulso:pulsa?fase/PULSO:-1});
+  if(o.giro){const alvo=420+720*giro;if(o.mostra==null||rm)o.mostra=alvo;o.mostra+=(alvo-o.mostra)*(1-Math.pow(.9,dt));mm=o.mostra;if(Math.abs(alvo-o.mostra)>.3)move=true}
+  const m=((mm%60)+60)%60,h=mm/60,sg=rm?0:D.getSeconds()+D.getMilliseconds()/1000;
+  const r=Relogio.desenha(o.c,{yaw:(o.preso?-.2:o.y)+(rm?0:d*.55-(1-suave(ent))*2.2)+(o.giro&&!rm?giro*1.25:0)+vida*(s1*.075+mira.x*.20)+o.gy,pitch:o.p+(rm?0:d*.18)+vida*(s2*.045+mira.y*.13)+o.gp,roll:o.r,segundo:sg,hora:h,minuto:m,pulso:pulsa?fase/PULSO:-1});
   if(r===false){doc.classList.add("sem3d");return}
   if(move){o.sujo=true;segue=true}}
- if(segue)acorda()}
+ continuo=segue;if(segue)acorda()}
 const barra=document.querySelector(".barra");let ultimo=scrollY;
 addEventListener("scroll",()=>{const y=scrollY;if(!rolando){rolando=true;tamanhoFundo()}clearTimeout(fimRola);fimRola=setTimeout(()=>{rolando=false;tamanhoFundo();acorda()},180);if(Math.abs(y-ultimo)>6){barra.classList.toggle("sai",y>ultimo&&y>140);ultimo=y}suja()},{passive:true});
 addEventListener("relogio:voltou",()=>suja());
@@ -352,7 +366,6 @@ window.__qual=()=>({nivel,ritmo,k:fc&&fc.k});
 if(/diag/.test(location.search)){const d=document.createElement("pre");d.style.cssText="position:fixed;left:8px;bottom:8px;z-index:99;background:#fff;color:#000;font:13px/1.4 monospace;padding:8px;max-width:90vw;white-space:pre-wrap";document.body.append(d);
  setInterval(()=>{const g=document.createElement("canvas").getContext("webgl2");d.textContent=`fundo: ${caixa.classList.contains("parado")?"imagem parada":"shader"} ${Fundo.erro||""}\ncanvas: ${fc?fc.width+"x"+fc.height:"nenhum"} nivel ${nivel} ritmo ${ritmo.toFixed(1)}\nwebgl2: ${!!g} ${g?g.getParameter(g.VERSION):""}`},1000)}
 setInterval(()=>{R.forEach(o=>o.sujo=true);acorda()},5000); // ponteiro de minuto
-setInterval(()=>{if(!calmo.matches&&performance.now()%CICLO<PULSO)acorda()},300);
 window.__quadro=()=>{mede();quadro(performance.now(),true)};
 /* eletro: começa em caos e se acerta a cada pilar */
 function sorteio(n){return()=>{n|=0;n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -372,8 +385,25 @@ function trilho(){const tr=document.getElementById("trilho"),ps=[...tr.querySele
   d+=`L${w*.215} ${L}`+B.map(([a,b])=>`L${w*.215+a*.75} ${L+b*.55}`).join("")+`L${w*.252} ${L}`+B.map(([a,b])=>`L${w*.252+a*.9} ${L-b*.35}`).join("");
   for(const x of[...xs,xs[2]+(xs[1]-xs[0])])d+=`L${x} ${L}`+B.map(([a,b])=>`L${x+a*1.05} ${L+b}`).join("");
   d+=`L${w+esq+20} ${L}`}
- ps.forEach(p=>p.setAttribute("d",d));const C=Math.ceil(ps[0].getTotalLength())+2;for(const p of ps){p.style.strokeDasharray=C;if(!tr.dataset.on&&!calmo.matches)p.style.strokeDashoffset=C}}
-new IntersectionObserver((l,q)=>l.forEach(e=>{if(e.isIntersecting){e.target.dataset.on=1;e.target.querySelectorAll("path").forEach(p=>p.style.strokeDashoffset=0);q.disconnect()}}),{threshold:.35}).observe(document.getElementById("trilho"));
+ ps.forEach(p=>p.setAttribute("d",d));TR.C=ps[0].getTotalLength();TR.ps=ps;TR.li=li;
+ /* em que ponto da linha fica cada pilar */
+ const eixo=vert?"y":"x",alvos=li.map(l=>vert?l.offsetTop+4:0);if(!vert){const w=tr.clientWidth;[.30,.54,.78].forEach((f,i)=>alvos[i]=f*w)}
+ TR.em=alvos.map(v=>{let a=0,b=TR.C;for(let i=0;i<22;i++){const m=(a+b)/2;ps[0].getPointAtLength(m)[eixo]<v?a=m:b=m}return a/TR.C});TR.p=-1;linha()}
+/* a linha se desenha com a rolagem e não volta; pronta, uma batida corre por ela de tempos em tempos */
+const TR={C:0,feito:0,alvo:0,p:-1,vis:false,ped:0,ant:0,volta:0};
+const bolas=[...document.querySelectorAll("#trilho circle")];
+function linha(t){TR.ped=0;if(!TR.C)return;const el=document.getElementById("trilho"),r=el.getBoundingClientRect(),H=innerHeight,rm=calmo.matches,dt=limita(t?t-TR.ant:16,1,50);TR.ant=t||0;
+ const curso=Math.max(H*.5,r.height*.9);TR.alvo=rm?1:Math.max(TR.alvo,limita((H*.86-r.top)/curso,0,1));
+ TR.feito=rm?1:TR.feito+(TR.alvo-TR.feito)*(1-Math.exp(-dt/170));if(TR.alvo-TR.feito<.0008)TR.feito=TR.alvo;
+ if(TR.feito!==TR.p){TR.p=TR.feito;for(const p of TR.ps){p.style.strokeDasharray=TR.C+" "+(TR.C+9);p.style.strokeDashoffset=TR.C*(1-TR.feito)}
+  TR.li.forEach((l,i)=>l.classList.toggle("acesa",TR.feito>=TR.em[i]))}
+ let pos=TR.feito,op=TR.feito>.002&&!rm?1:0;
+ if(TR.feito>=1&&!rm){if(!TR.volta)TR.volta=t||performance.now();const f=(((t||performance.now())-TR.volta)%CICLO)/3400;pos=limita(f,0,1);op=f<1?Math.min(1,f*12,(1-f)*12):0}
+ const q=TR.ps[0].getPointAtLength(TR.C*pos);for(const b of bolas){b.setAttribute("cx",q.x);b.setAttribute("cy",q.y);b.style.opacity=op*(b.classList.contains("bola2")?.35:1)}
+ if(TR.vis&&!rm&&!document.hidden)TR.ped=requestAnimationFrame(linha)}
+const acordaLinha=()=>{if(!TR.ped)TR.ped=requestAnimationFrame(linha)};
+new IntersectionObserver(l=>{TR.vis=l[0].isIntersecting;if(TR.vis)acordaLinha()},{rootMargin:"10%"}).observe(document.getElementById("trilho"));
+document.addEventListener("visibilitychange",acordaLinha);calmo.addEventListener("change",acordaLinha);
 const passos=[...document.querySelectorAll(".passo")],painel=document.querySelector(".painel");
 function mostra(p,anima){painel.querySelector(".pq").textContent=p.querySelector(".qd").textContent;painel.querySelector(".pt").textContent=p.querySelector(".tt").textContent.replace(/\.$/,"");painel.querySelector(".pd").textContent=p.querySelector(".ds").textContent;painel.querySelector(".pr").textContent=p.dataset.rec;
  if(anima&&!calmo.matches){painel.classList.remove("troca");void painel.offsetWidth;painel.classList.add("troca")}}
