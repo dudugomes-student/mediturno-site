@@ -382,7 +382,8 @@ function trilho(){const tr=document.getElementById("trilho"),ps=[...tr.querySele
   d=`M${-esq-20} ${L}`;const fim=w*.2;
   for(const[a,b]of caos(40,10)){const x=-esq-20+a*1.25;if(x>fim)break;d+=`L${x} ${L+b}`}
   /* duas batidas fora de hora antes do ritmo se acertar */
-  d+=`L${w*.215} ${L}`+B.map(([a,b])=>`L${w*.215+a*.75} ${L+b*.55}`).join("")+`L${w*.252} ${L}`+B.map(([a,b])=>`L${w*.252+a*.9} ${L-b*.35}`).join("");
+  const e1=Math.min(.75,w*.034/70),e2=Math.min(.9,w*.043/70); // cabem no espaço, sem a linha voltar sobre si mesma
+  d+=`L${w*.215} ${L}`+B.map(([a,b])=>`L${w*.215+a*e1} ${L+b*.55}`).join("")+`L${w*.252} ${L}`+B.map(([a,b])=>`L${w*.252+a*e2} ${L-b*.35}`).join("");
   for(const x of[...xs,xs[2]+(xs[1]-xs[0])])d+=`L${x} ${L}`+B.map(([a,b])=>`L${x+a*1.05} ${L+b}`).join("");
   d+=`L${w+esq+20} ${L}`}
  ps.forEach(p=>p.setAttribute("d",d));TR.C=ps[0].getTotalLength();TR.ps=ps;TR.li=li;
